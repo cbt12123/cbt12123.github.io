@@ -1,5 +1,5 @@
 {
-  "chapters": 35,
+  "chapters": 36,
   "documents": [
     {
       "source": "README.md",
@@ -248,6 +248,18 @@
       "kind": "guide"
     },
     {
+      "source": "第七部分-扩展应用与探索/36-Embedding模型的服务化部署与推理优化.md",
+      "url": "/chapter/36/",
+      "title": "第36章 Embedding模型的服务化部署与推理优化",
+      "kind": "chapter"
+    },
+    {
+      "source": "第七部分-扩展应用与探索/README.md",
+      "url": "/guide/7/",
+      "title": "第七部分：扩展应用与探索",
+      "kind": "guide"
+    },
+    {
       "source": "附录/01-环境准备与复现.md",
       "url": "/appendix/01/",
       "title": "附录：环境准备与复现",
@@ -311,6 +323,12 @@
       "source": "assets/part06/README.md",
       "url": "/resource/5018034eb341/",
       "title": "第六部分附件：原生CUDA源码与实现入口",
+      "kind": "attachment"
+    },
+    {
+      "source": "assets/part07/README.md",
+      "url": "/resource/93803d71e0fc/",
+      "title": "第36章环境、源码与复现入口",
       "kind": "attachment"
     },
     {
@@ -596,6 +614,70 @@
       "url": "/file/97e78cdd8621/"
     },
     {
+      "source": "script/part07/batching_experiment.py",
+      "url": "/file/879f23fef101/"
+    },
+    {
+      "source": "script/part07/benchmark_torch.py",
+      "url": "/file/2f2d6e44164c/"
+    },
+    {
+      "source": "script/part07/benchmark_trt.sh",
+      "url": "/file/e1ab8f4a286a/"
+    },
+    {
+      "source": "script/part07/build_trt.py",
+      "url": "/file/90788623ae20/"
+    },
+    {
+      "source": "script/part07/check_grpc.py",
+      "url": "/file/99d72f482cba/"
+    },
+    {
+      "source": "script/part07/check_services.py",
+      "url": "/file/2f34d5549ab7/"
+    },
+    {
+      "source": "script/part07/check_tf_grpc.py",
+      "url": "/file/d7b7d910b475/"
+    },
+    {
+      "source": "script/part07/common.py",
+      "url": "/file/f50b4d2b898f/"
+    },
+    {
+      "source": "script/part07/download_model.py",
+      "url": "/file/076888429ef2/"
+    },
+    {
+      "source": "script/part07/export_onnx.py",
+      "url": "/file/b428113e6989/"
+    },
+    {
+      "source": "script/part07/export_tensorflow.py",
+      "url": "/file/420841646484/"
+    },
+    {
+      "source": "script/part07/gateway.py",
+      "url": "/file/0cce4e38a73f/"
+    },
+    {
+      "source": "script/part07/retrieve_course.py",
+      "url": "/file/f712ef0230ab/"
+    },
+    {
+      "source": "script/part07/run_triton.sh",
+      "url": "/file/c52e80b7f117/"
+    },
+    {
+      "source": "script/part07/test_contract.py",
+      "url": "/file/4cd7439d4f41/"
+    },
+    {
+      "source": "script/part07/verify_gateway.py",
+      "url": "/file/2d0de5e40316/"
+    },
+    {
       "source": "assets/appendix/cli_demo.py",
       "url": "/file/aa49643d7139/"
     },
@@ -622,6 +704,14 @@
     {
       "source": "assets/part06/environment/Dockerfile",
       "url": "/file/4b0b944491f8/"
+    },
+    {
+      "source": "assets/part07/Dockerfile.dev",
+      "url": "/file/376cbd673393/"
+    },
+    {
+      "source": "assets/part07/Dockerfile.trt",
+      "url": "/file/3aa5aac39a4b/"
     },
     {
       "source": "data/part05/content_regression.json",
@@ -812,8 +902,24 @@
       "url": "/file/9cc3fd0db8e0/"
     },
     {
+      "source": "outputs/part05/27_evaluation_budget.json",
+      "url": "/file/913603b04afa/"
+    },
+    {
+      "source": "outputs/part05/27_evaluation_contract.json",
+      "url": "/file/27be7871c906/"
+    },
+    {
       "source": "outputs/part05/27_evaluation_initial.json",
       "url": "/file/52233f7df32a/"
+    },
+    {
+      "source": "outputs/part05/27_evaluation_intermediate.json",
+      "url": "/file/9a47efad4b0e/"
+    },
+    {
+      "source": "outputs/part05/27_evaluation_prompt.json",
+      "url": "/file/a1bbdb3ba0fd/"
     },
     {
       "source": "outputs/part05/27_evaluation_rag.json",
@@ -844,8 +950,16 @@
       "url": "/file/68ba48039900/"
     },
     {
+      "source": "outputs/part05/course_index.json",
+      "url": "/file/b125c83cbee7/"
+    },
+    {
       "source": "outputs/part05/environment.json",
       "url": "/file/f0d969253007/"
+    },
+    {
+      "source": "outputs/part05/last_task.json",
+      "url": "/file/e05c63213e21/"
     },
     {
       "source": "outputs/part05/verification.json",
@@ -894,6 +1008,142 @@
     {
       "source": "outputs/part06/35_manifest.json",
       "url": "/file/87738c95a382/"
+    },
+    {
+      "source": "outputs/part07/batching-auto-default.json",
+      "url": "/file/b01f6a314659/"
+    },
+    {
+      "source": "outputs/part07/batching-baseline.json",
+      "url": "/file/283d8df8b55d/"
+    },
+    {
+      "source": "outputs/part07/batching-dynamic.json",
+      "url": "/file/6b4ae3b61d6c/"
+    },
+    {
+      "source": "outputs/part07/bge_fp16-build.json",
+      "url": "/file/e6b27fae7f75/"
+    },
+    {
+      "source": "outputs/part07/bge_fp32-build.json",
+      "url": "/file/dcc93b6fb179/"
+    },
+    {
+      "source": "outputs/part07/browser-validation.json",
+      "url": "/file/666246bef9e6/"
+    },
+    {
+      "source": "outputs/part07/build-first-failure.txt",
+      "url": "/file/63e173806f22/"
+    },
+    {
+      "source": "outputs/part07/chapter-evidence-manifest.json",
+      "url": "/file/615adc1dad10/"
+    },
+    {
+      "source": "outputs/part07/config-auto-default.json",
+      "url": "/file/0b5e9e1d4f0c/"
+    },
+    {
+      "source": "outputs/part07/config-baseline.json",
+      "url": "/file/c2897e4e96d0/"
+    },
+    {
+      "source": "outputs/part07/config-dynamic.json",
+      "url": "/file/9c64acfc392f/"
+    },
+    {
+      "source": "outputs/part07/course-retrieval.json",
+      "url": "/file/70493ddee309/"
+    },
+    {
+      "source": "outputs/part07/environment-host.txt",
+      "url": "/file/703d3934d102/"
+    },
+    {
+      "source": "outputs/part07/environment.json",
+      "url": "/file/afea776e7a82/"
+    },
+    {
+      "source": "outputs/part07/gateway-validation-bge_fp16.json",
+      "url": "/file/f036c2d47103/"
+    },
+    {
+      "source": "outputs/part07/gateway-validation-tf.json",
+      "url": "/file/4322e03133d2/"
+    },
+    {
+      "source": "outputs/part07/grpc-validation.json",
+      "url": "/file/49b29950fd59/"
+    },
+    {
+      "source": "outputs/part07/model-manifest.json",
+      "url": "/file/b77bee4a5ddb/"
+    },
+    {
+      "source": "outputs/part07/onnx-validation.json",
+      "url": "/file/2296ca700c12/"
+    },
+    {
+      "source": "outputs/part07/pdf-validation.json",
+      "url": "/file/4daff743c57f/"
+    },
+    {
+      "source": "outputs/part07/service-evidence.txt",
+      "url": "/file/9577630737e5/"
+    },
+    {
+      "source": "outputs/part07/service-validation.json",
+      "url": "/file/4aaca98b1ae2/"
+    },
+    {
+      "source": "outputs/part07/tensorflow-validation.json",
+      "url": "/file/0758d34504ff/"
+    },
+    {
+      "source": "outputs/part07/tf-grpc-validation.json",
+      "url": "/file/a006a0e9b311/"
+    },
+    {
+      "source": "outputs/part07/tf-serving-startup.txt",
+      "url": "/file/47d088d70a89/"
+    },
+    {
+      "source": "outputs/part07/tf-status.json",
+      "url": "/file/7a5270923667/"
+    },
+    {
+      "source": "outputs/part07/torch-gpu-benchmark.json",
+      "url": "/file/85312eebf23c/"
+    },
+    {
+      "source": "outputs/part07/triton-autocomplete-startup.txt",
+      "url": "/file/d6a72c2d5282/"
+    },
+    {
+      "source": "outputs/part07/triton-metadata.json",
+      "url": "/file/52c72763e7ab/"
+    },
+    {
+      "source": "outputs/part07/triton-startup.txt",
+      "url": "/file/2f005867f078/"
+    },
+    {
+      "source": "outputs/part07/trtexec-fp16-times.json",
+      "url": "/file/282f96cc9dda/"
+    },
+    {
+      "source": "outputs/part07/trtexec-fp16.txt",
+      "url": "/file/e7fde4a72464/"
+    },
+    {
+      "source": "outputs/part07/trtexec-fp32-times.json",
+      "url": "/file/11e2d7fc971d/"
+    },
+    {
+      "source": "outputs/part07/trtexec-fp32.txt",
+      "url": "/file/79ff97a13b0b/"
     },
     {
       "source": "tools/check_environment.py",
@@ -990,6 +1240,7 @@
     "images/part06-selection.png",
     "images/part06-stack.png",
     "images/part06-tiles.png",
+    "images/part07-embedding-routes.png",
     "script/part02/04_calculus.py",
     "script/part02/05_linear_algebra.py",
     "script/part02/06_probability.py",
@@ -1048,6 +1299,22 @@
     "script/part06/inference.py",
     "script/part06/kernels.py",
     "script/part06/model_adapter.py",
+    "script/part07/batching_experiment.py",
+    "script/part07/benchmark_torch.py",
+    "script/part07/benchmark_trt.sh",
+    "script/part07/build_trt.py",
+    "script/part07/check_grpc.py",
+    "script/part07/check_services.py",
+    "script/part07/check_tf_grpc.py",
+    "script/part07/common.py",
+    "script/part07/download_model.py",
+    "script/part07/export_onnx.py",
+    "script/part07/export_tensorflow.py",
+    "script/part07/gateway.py",
+    "script/part07/retrieve_course.py",
+    "script/part07/run_triton.sh",
+    "script/part07/test_contract.py",
+    "script/part07/verify_gateway.py",
     "assets/appendix/cli_demo.py",
     "assets/part05/knowledge/questions.json",
     "assets/part05/knowledge/README.md",
@@ -1062,6 +1329,9 @@
     "assets/part06/cuda/vector_add.cu",
     "assets/part06/environment/Dockerfile",
     "assets/part06/README.md",
+    "assets/part07/Dockerfile.dev",
+    "assets/part07/Dockerfile.trt",
+    "assets/part07/README.md",
     "assets/practice/part01.md",
     "assets/practice/part02.md",
     "assets/practice/part03.md",
@@ -1131,7 +1401,11 @@
     "outputs/part05/27_content_review.json",
     "outputs/part05/27_content_review_rag.json",
     "outputs/part05/27_evaluation.json",
+    "outputs/part05/27_evaluation_budget.json",
+    "outputs/part05/27_evaluation_contract.json",
     "outputs/part05/27_evaluation_initial.json",
+    "outputs/part05/27_evaluation_intermediate.json",
+    "outputs/part05/27_evaluation_prompt.json",
     "outputs/part05/27_evaluation_rag.json",
     "outputs/part05/27_evaluation_rag_initial.json",
     "outputs/part05/27_evaluation_rag_query_guard.json",
@@ -1139,7 +1413,9 @@
     "outputs/part05/27_evaluation_regression.json",
     "outputs/part05/27_evaluation_regression_initial.json",
     "outputs/part05/27_evaluation_regression_query_guard.json",
+    "outputs/part05/course_index.json",
     "outputs/part05/environment.json",
+    "outputs/part05/last_task.json",
     "outputs/part05/verification.json",
     "outputs/part06/28_cost_model.json",
     "outputs/part06/28_environment.json",
@@ -1152,6 +1428,40 @@
     "outputs/part06/34_real_inference.json",
     "outputs/part06/35_http.json",
     "outputs/part06/35_manifest.json",
+    "outputs/part07/batching-auto-default.json",
+    "outputs/part07/batching-baseline.json",
+    "outputs/part07/batching-dynamic.json",
+    "outputs/part07/bge_fp16-build.json",
+    "outputs/part07/bge_fp32-build.json",
+    "outputs/part07/browser-validation.json",
+    "outputs/part07/build-first-failure.txt",
+    "outputs/part07/chapter-evidence-manifest.json",
+    "outputs/part07/config-auto-default.json",
+    "outputs/part07/config-baseline.json",
+    "outputs/part07/config-dynamic.json",
+    "outputs/part07/course-retrieval.json",
+    "outputs/part07/environment-host.txt",
+    "outputs/part07/environment.json",
+    "outputs/part07/gateway-validation-bge_fp16.json",
+    "outputs/part07/gateway-validation-tf.json",
+    "outputs/part07/grpc-validation.json",
+    "outputs/part07/model-manifest.json",
+    "outputs/part07/onnx-validation.json",
+    "outputs/part07/pdf-validation.json",
+    "outputs/part07/service-evidence.txt",
+    "outputs/part07/service-validation.json",
+    "outputs/part07/tensorflow-validation.json",
+    "outputs/part07/tf-grpc-validation.json",
+    "outputs/part07/tf-serving-startup.txt",
+    "outputs/part07/tf-status.json",
+    "outputs/part07/torch-gpu-benchmark.json",
+    "outputs/part07/triton-autocomplete-startup.txt",
+    "outputs/part07/triton-metadata.json",
+    "outputs/part07/triton-startup.txt",
+    "outputs/part07/trtexec-fp16-times.json",
+    "outputs/part07/trtexec-fp16.txt",
+    "outputs/part07/trtexec-fp32-times.json",
+    "outputs/part07/trtexec-fp32.txt",
     "output/pdf/course-complete.pdf",
     "tools/check_environment.py"
   ]

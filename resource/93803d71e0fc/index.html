@@ -1,0 +1,117 @@
+<!DOCTYPE html><html lang="zh-CN"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="完整中文教程：从 Python 与数学基础，到机器学习、大模型部署、Agent 与 NVIDIA 算子实践。"><title>第36章环境、源码与复现入口 · 手写与实践</title><link rel="stylesheet" href="/katex/katex.min.css"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/_astro/_..1pLf0219.css"><link rel="stylesheet" href="/_astro/Book.76Qdlfqk.css"></head> <body> <a class="skip" href="#main">跳转到正文</a> <header class="topbar" data-pagefind-ignore> <button id="menu-toggle" class="menu-toggle" aria-label="打开章节目录" aria-expanded="false" aria-controls="sidebar">☰</button> <a class="brand" href="/"><span class="brand-icon">∑</span><span>手写与实践<small>从 Python 到大模型</small></span></a> <nav class="top-links" aria-label="主导航"> <a class="github-link" href="https://github.com/cbt12123/handmade-llm/tree/main" target="_blank" rel="noopener noreferrer" aria-label="在 GitHub 查看教程仓库">GitHub ↗</a> <a href="/resources/">学习附件</a> <a href="/files/output/pdf/course-complete.pdf">完整 PDF <span>↗</span></a> <button id="search-open" class="search-trigger">搜索教程 <kbd>/</kbd></button> </nav> </header> <div id="menu-backdrop" class="menu-backdrop" hidden></div> <aside id="sidebar" class="sidebar" aria-label="章节目录" data-pagefind-ignore> <a class="nav-home" href="/">教程首页</a> <a class="nav-home" href="/overview/">阅读与运行指南</a> <section class="nav-group"> <div class="nav-group-title"><span>01</span>Python与计算基础</div>  <a class="chapter-link" href="/chapter/01/"><span>01</span>Python 基础</a><a class="chapter-link" href="/chapter/02/"><span>02</span>组织代码与数据处理</a><a class="chapter-link" href="/chapter/03/"><span>03</span>NumPy 与数据可视化</a> </section><section class="nav-group"> <div class="nav-group-title"><span>02</span>面向机器学习的数学基础</div> <a class="guide-link" href="/guide/2/">本部分运行指南</a> <a class="chapter-link" href="/chapter/04/"><span>04</span>函数与微积分入门</a><a class="chapter-link" href="/chapter/05/"><span>05</span>线性代数与向量计算</a><a class="chapter-link" href="/chapter/06/"><span>06</span>概率、统计与信息量</a><a class="chapter-link" href="/chapter/07/"><span>07</span>离散数学与算法思维</a> </section><section class="nav-group"> <div class="nav-group-title"><span>03</span>机器学习与深度学习</div> <a class="guide-link" href="/guide/3/">本部分运行指南</a> <a class="chapter-link" href="/chapter/08/"><span>08</span>机器学习任务与模型评价</a><a class="chapter-link" href="/chapter/09/"><span>09</span>模型如何学习与神经网络</a><a class="chapter-link" href="/chapter/10/"><span>10</span>PyTorch训练与模型管理</a><a class="chapter-link" href="/chapter/11/"><span>11</span>CNN与图像识别</a><a class="chapter-link" href="/chapter/12/"><span>12</span>NLP与序列建模</a><a class="chapter-link" href="/chapter/13/"><span>13</span>注意力与Transformer</a> </section><section class="nav-group"> <div class="nav-group-title"><span>04</span>大模型与部署</div> <a class="guide-link" href="/guide/4/">本部分运行指南</a> <a class="chapter-link" href="/chapter/14/"><span>14</span>语言模型与大模型结构</a><a class="chapter-link" href="/chapter/15/"><span>15</span>本地加载与对话输入</a><a class="chapter-link" href="/chapter/16/"><span>16</span>生成策略与KV缓存</a><a class="chapter-link" href="/chapter/17/"><span>17</span>资源预算、量化与参数适配</a><a class="chapter-link" href="/chapter/18/"><span>18</span>HTTP服务与部署实践</a><a class="chapter-link" href="/chapter/19/"><span>19</span>提示设计、评价与部署交付</a> </section><section class="nav-group"> <div class="nav-group-title"><span>05</span>Agent</div> <a class="guide-link" href="/guide/5/">本部分运行指南</a> <a class="chapter-link" href="/chapter/20/"><span>20</span>Agent 的组成与运行过程</a><a class="chapter-link" href="/chapter/21/"><span>21</span>编写第一个 Agent 循环</a><a class="chapter-link" href="/chapter/22/"><span>22</span>Rules：规则与执行边界</a><a class="chapter-link" href="/chapter/23/"><span>23</span>Skills：让任务方法可以复用</a><a class="chapter-link" href="/chapter/24/"><span>24</span>Knowledge：读取、检索与引用</a><a class="chapter-link" href="/chapter/25/"><span>25</span>状态、记忆与多步骤任务</a><a class="chapter-link" href="/chapter/26/"><span>26</span>组装完整课程学习助手</a><a class="chapter-link" href="/chapter/27/"><span>27</span>测试、评价与扩展</a> </section><section class="nav-group"> <div class="nav-group-title"><span>06</span>NVIDIA算子开发</div> <a class="guide-link" href="/guide/6/">本部分运行指南</a> <a class="chapter-link" href="/chapter/28/"><span>28</span>从推理瓶颈到 GPU 执行</a><a class="chapter-link" href="/chapter/29/"><span>29</span>第一个 CUDA 程序与数据布局</a><a class="chapter-link" href="/chapter/30/"><span>30</span>归约、共享内存与矩阵复用</a><a class="chapter-link" href="/chapter/31/"><span>31</span>用 Triton 实现融合 RMSNorm</a><a class="chapter-link" href="/chapter/32/"><span>32</span>Softmax、贪心选择与少算一步</a><a class="chapter-link" href="/chapter/33/"><span>33</span>性能测量与瓶颈分析</a><a class="chapter-link" href="/chapter/34/"><span>34</span>把融合算子接入真实推理</a><a class="chapter-link" href="/chapter/35/"><span>35</span>算子部署、评价与交付</a> </section><section class="nav-group"> <div class="nav-group-title"><span>07</span>扩展应用与探索</div> <a class="guide-link" href="/guide/7/">本部分运行指南</a> <a class="chapter-link" href="/chapter/36/"><span>36</span>Embedding模型的服务化部署与推理优化</a> </section> <section class="nav-group"><div class="nav-group-title">第八部分 · 附录与练习</div> <a class="chapter-link" href="/appendix/01/">环境准备与复现</a><a class="chapter-link" href="/appendix/02/">学习路线与前置自测</a><a class="chapter-link" href="/appendix/03/">读懂后续工程代码</a><a class="chapter-link" href="/appendix/04/">数学符号与计算速查</a> <a class="chapter-link" href="/resource/506997cbbc41/">章节练习与产出验收</a> <a class="chapter-link" href="/resources/">全部代码与学习附件</a> </section> <div class="sidebar-note">七个部分 · 36 章<br>按自己的节奏，从第一章开始。</div> </aside> <div class="reading-layout"> <main id="main" class="main-content"> <div class="document-meta" data-pagefind-ignore><span>阅读指南</span><a href="https://github.com/cbt12123/handmade-llm/blob/main/assets/part07/README.md" target="_blank" rel="noopener noreferrer">GitHub 源文档 ↗</a></div> <details class="mobile-toc" data-pagefind-ignore><summary>本页目录</summary><a href="#文件与职责">文件与职责</a><a href="#准备开发容器">准备开发容器</a><a href="#tensorrt构建与triton服务">TensorRT构建与Triton服务</a><a href="#tensorflow-serving">TensorFlow Serving</a><a href="#核验与测量范围">核验与测量范围</a><a href="#原始文本接口">原始文本接口</a><a href="#gpu执行基线">GPU执行基线</a><a href="#两种grpc客户端">两种gRPC客户端</a></details><article class="prose" data-pagefind-body data-pagefind-weight="1">  <h1 id="第36章环境源码与复现入口" data-pagefind-meta="title">第36章环境、源码与复现入口</h1>
+<p>同源模型：<code>BAAI/bge-base-zh-v1.5</code>，revision <code>f03589ceff5aac7111bd60cfc7d497ca17ecac65</code>。本目录不包含权重、ONNX、TensorRT engine或SavedModel。运行命令使用WSL Bash，从课程根目录执行；实际机器根目录为<code>/mnt/g/project/handmade/handmade-llm-normal</code>，读者改成自己的路径。</p>
+<h2 id="文件与职责">文件与职责</h2>
+<table>
+<thead>
+<tr>
+<th>文件</th>
+<th>职责</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="/file/f50b4d2b898f/">common.py</a></td>
+<td>模型目录、tokenizer、查询指令、数值指标与教学检索探针</td>
+</tr>
+<tr>
+<td><a href="/file/076888429ef2/">download_model.py</a></td>
+<td>下载固定版本并记录哈希</td>
+</tr>
+<tr>
+<td><a href="/file/b428113e6989/">export_onnx.py</a></td>
+<td>PyTorch基线、ONNX导出、动态形状核验</td>
+</tr>
+<tr>
+<td><a href="/file/90788623ae20/">build_trt.py</a></td>
+<td>在服务端相同TensorRT环境构建engine和模型配置</td>
+</tr>
+<tr>
+<td><a href="/file/420841646484/">export_tensorflow.py</a></td>
+<td>同源TF权重转换、SavedModel导出与重载核验</td>
+</tr>
+<tr>
+<td><a href="/file/2f34d5549ab7/">check_services.py</a></td>
+<td>两类HTTP协议、输出核验和原始延迟样本</td>
+</tr>
+<tr>
+<td><a href="/file/f712ef0230ab/">retrieve_course.py</a></td>
+<td>真实课程片段索引、查询与来源展示</td>
+</tr>
+</tbody>
+</table>
+<h2 id="准备开发容器">准备开发容器</h2>
+<p>可用<a href="/file/376cbd673393/">Dockerfile.dev</a>构建一个CPU转换环境。这里不要求GPU版PyTorch，真正的GPU服务由另外两个容器承担。实际实验复用本机已有训练镜像并在独立容器中安装固定依赖，基础镜像不同；完整版本以实验报告为准。</p>
+<pre><code class="language-bash">docker build -f assets/part07/Dockerfile.dev -t ch36-dev:<span class="hljs-built_in">local</span> .
+docker run -d --name ch36-dev --network host \
+  -v <span class="hljs-string">&quot;<span class="hljs-variable">$PWD</span>&quot;</span>:/workspace -w /workspace ch36-dev:<span class="hljs-built_in">local</span>
+docker <span class="hljs-built_in">exec</span> ch36-dev python3 script/part07/download_model.py
+docker <span class="hljs-built_in">exec</span> ch36-dev python3 script/part07/export_onnx.py
+docker <span class="hljs-built_in">exec</span> ch36-dev python3 script/part07/export_tensorflow.py
+</code></pre>
+<p>开发脚本需要Python 3.12、PyTorch 2.11、Transformers 4.44.2、TensorFlow CPU 2.16.2、tf-keras 2.16.0、ONNX 1.17、ORT 1.20.1、NumPy 1.26.4。GPU服务另使用Triton与TF Serving镜像；不要在开发容器中混装TensorRT来构建另一个版本的engine。</p>
+<h2 id="tensorrt构建与triton服务">TensorRT构建与Triton服务</h2>
+<p>基础服务镜像提供TensorRT 10.13.2.6的本地库和trtexec，但没有Python构建绑定。<a href="/file/3aa5aac39a4b/">Dockerfile.trt</a>继承相同服务镜像，只安装匹配的shim和bindings，使用<code>--no-deps</code>保留原生SDK库。首次直接在基础镜像运行构建脚本会报<code>ModuleNotFoundError: tensorrt</code>，这属于构建依赖缺失，不是模型转换失败。</p>
+<pre><code class="language-bash">docker pull nvcr.io/nvidia/tritonserver:25.08-py3
+docker build -f assets/part07/Dockerfile.trt -t ch36-trt-build:<span class="hljs-built_in">local</span> .
+docker run --<span class="hljs-built_in">rm</span> --gpus all --shm-size=1g \
+  -v <span class="hljs-string">&quot;<span class="hljs-variable">$PWD</span>&quot;</span>:/workspace -w /workspace \
+  ch36-trt-build:<span class="hljs-built_in">local</span> \
+  python3 script/part07/build_trt.py
+docker run --<span class="hljs-built_in">rm</span> --gpus all --shm-size=1g \
+  -v <span class="hljs-string">&quot;<span class="hljs-variable">$PWD</span>&quot;</span>:/workspace -w /workspace \
+  ch36-trt-build:<span class="hljs-built_in">local</span> \
+  python3 script/part07/build_trt.py --fp16
+docker run -d --name ch36-triton --gpus all --shm-size=1g \
+  -p 127.0.0.1:18500:8000 -p 127.0.0.1:18502:8002 -p 127.0.0.1:18504:8001 \
+  -v <span class="hljs-string">&quot;<span class="hljs-variable">$PWD</span>/outputs/part07/build/triton_models&quot;</span>:/models:ro \
+  nvcr.io/nvidia/tritonserver:25.08-py3 \
+  tritonserver --model-repository=/models --disable-auto-complete-config
+curl --fail http://127.0.0.1:18500/v2/models/bge_fp16/ready
+</code></pre>
+<p>本章用<code>--disable-auto-complete-config</code>关闭后端自动补全，确保缺少<code>dynamic_batching</code>配置时得到真正的非合批基线。只看磁盘上的配置文件不够，还应检查<code>/v2/models/bge_fp16/config</code>返回的生效配置。探索时可在<code>config.pbtxt</code>中添加以下配置，重启本章服务并重新测量；不要覆盖基线报告。</p>
+<pre><code class="language-text">dynamic_batching {
+  preferred_batch_size: [ 4, 8 ]
+  max_queue_delay_microseconds: 1000
+}
+</code></pre>
+<p>请求需要兼容的sequence长度；本配置不会自动把不同长度补齐。实例数与最大batch受显存限制。只有在实际压测与服务器统计表明发生合批后，才能把变化解释为动态批处理收益。</p>
+<h2 id="tensorflow-serving">TensorFlow Serving</h2>
+<pre><code class="language-bash">docker pull tensorflow/serving:2.15.1-gpu
+docker run -d --name ch36-tf --gpus all \
+  -p 127.0.0.1:18501:8501 -p 127.0.0.1:18505:8500 \
+  -v <span class="hljs-string">&quot;<span class="hljs-variable">$PWD</span>/outputs/part07/build/tf_models/bge&quot;</span>:/models/bge:ro \
+  -e MODEL_NAME=bge tensorflow/serving:2.15.1-gpu --per_process_gpu_memory_fraction=0.20
+curl --fail http://127.0.0.1:18501/v1/models/bge
+docker <span class="hljs-built_in">exec</span> ch36-dev python3 script/part07/check_services.py
+docker <span class="hljs-built_in">exec</span> ch36-dev python3 script/part07/retrieve_course.py \
+  --route bge_fp16 --query <span class="hljs-string">&#x27;生成时为什么要使用KV缓存？&#x27;</span>
+</code></pre>
+<p>SavedModel生产者与消费者版本不同不应默认兼容。脚本必须完成重载与实际HTTP请求核验后才算本机验证通过；如果读者环境出现缺失算子，应优先对齐TF Serving与导出端版本。服务的GPU显存配置需避免与其他模型争用，不应默认让TensorFlow占满整张卡。</p>
+<h2 id="核验与测量范围">核验与测量范围</h2>
+<p><code>check_services.py</code>对固定输入执行PyTorch参考对照、四组动态形状检查、padding不变性检查、六条手写检索探针，以及每组5次预热、30次串行HTTP计时。计时不包含分词，包含JSON与HTTP往返和结果解析；不是纯GPU延迟，也不是并发容量测试。手写六问不代表公开基准成绩。</p>
+<p>日志和JSON保存在<code>outputs/part07/</code>；大生成物在其<code>build/</code>子目录。复现完成后，只停止自己启动的容器：</p>
+<pre><code class="language-bash">docker stop ch36-triton ch36-tf ch36-dev
+</code></pre>
+<p>容器名存在时先检查是否属于本章旧实验，不删除不认识的容器。课程文件中不保存下载令牌，不对外开放本机测试端口。</p>
+<h2 id="原始文本接口">原始文本接口</h2>
+<p>可选的<a href="/file/0cce4e38a73f/">本地网关</a>统一两种后端的原始文本接口。默认固定512 token桶，便于说明截断和形状边界；这不是短文本最优配置。</p>
+<pre><code class="language-bash">docker <span class="hljs-built_in">exec</span> ch36-dev python3 script/part07/gateway.py --route bge_fp16
+<span class="hljs-comment"># 另开终端</span>
+curl --fail http://127.0.0.1:18503/embed -H <span class="hljs-string">&quot;Content-Type: application/json&quot;</span> \
+  -d <span class="hljs-string">&#x27;{&quot;texts&quot;:[&quot;如何理解KV缓存？&quot;],&quot;kind&quot;:&quot;query&quot;}&#x27;</span>
+</code></pre>
+<p>网关只监听本机，接收1～32条非空文本，限制请求体1MB。<code>kind=query</code>添加查询指令，<code>kind=passage</code>不添加。后端故障返回502，不生成替代向量。</p>
+<p>并发实验使用<a href="/file/879f23fef101/">batching_experiment.py</a>。修改动态批处理配置前后分别使用<code>--label baseline</code>与<code>--label dynamic</code>运行，记录64次请求、并发8、长度128与服务器执行计数。</p>
+<h2 id="gpu执行基线">GPU执行基线</h2>
+<p><a href="/file/2f2d6e44164c/">benchmark_torch.py</a>需要GPU版PyTorch；CPU版开发Dockerfile不能执行此项。实际实验使用已有CUDA版训练镜像的独立容器，按CUDA事件记录FP32与FP16样本。HTTP服务计时与CUDA事件计时分开报告。</p>
+<h2 id="两种grpc客户端">两种gRPC客户端</h2>
+<p>TF Serving的<a href="/file/d7b7d910b475/">客户端</a>使用开发环境中的TensorFlow与<code>tensorflow-serving-api==2.15.1</code>；后者只安装接口定义，使用<code>--no-deps</code>避免重复安装另一份TensorFlow。</p>
+<pre><code class="language-bash">docker <span class="hljs-built_in">exec</span> ch36-dev python3 script/part07/check_tf_grpc.py
+</code></pre>
+<p>Triton 2.60客户端要求protobuf 5，而本章TensorFlow开发环境需要protobuf 4，因此放入单独的venv，不能直接升级开发环境的全局protobuf：</p>
+<pre><code class="language-bash">docker <span class="hljs-built_in">exec</span> ch36-dev python3 -m venv --system-site-packages /opt/ch36-grpc
+docker <span class="hljs-built_in">exec</span> ch36-dev /opt/ch36-grpc/bin/pip install <span class="hljs-string">&#x27;tritonclient[grpc]==2.60.0&#x27;</span>
+docker <span class="hljs-built_in">exec</span> ch36-dev /opt/ch36-grpc/bin/python script/part07/check_grpc.py
+</code></pre>
+<p>HTTP客户端是主线，gRPC客户端补充核验同一输出。TF gRPC采样预构造请求并复用通道；HTTP采样每次编码JSON并创建请求连接，不能把两组耗时差都归因于模型计算或传输协议。实际TF容器未发布宿主机gRPC端口时，可用<code>--url &lt;容器IP&gt;:8500</code>在Docker宿主网络内调用；上面的新启动命令同时发布了本机18505端口。</p>
+ </article>  <footer class="page-footer" data-pagefind-ignore>从 Python 基础到大模型应用与算子开发 <a href="https://github.com/cbt12123/handmade-llm/tree/main" target="_blank" rel="noopener noreferrer">GitHub ↗</a></footer> </main> <aside class="page-toc" aria-label="本页目录" data-pagefind-ignore> <div class="toc-title">本页内容</div><a href="#文件与职责">文件与职责</a><a href="#准备开发容器">准备开发容器</a><a href="#tensorrt构建与triton服务">TensorRT构建与Triton服务</a><a href="#tensorflow-serving">TensorFlow Serving</a><a href="#核验与测量范围">核验与测量范围</a><a href="#原始文本接口">原始文本接口</a><a href="#gpu执行基线">GPU执行基线</a><a href="#两种grpc客户端">两种gRPC客户端</a> <a class="back-top" href="#main">回到顶部 ↑</a> </aside> </div> <dialog id="search-dialog" aria-label="搜索完整教程"> <div class="dialog-head"><strong>搜索教程</strong><button id="search-close" aria-label="关闭搜索">✕</button></div> <div id="search"></div><p class="search-hint">输入关键词，查找正文、公式说明、练习和附件。</p> </dialog> <dialog id="image-dialog" aria-label="查看大图"><button id="image-close" aria-label="关闭图片">✕</button><img alt=""><p></p></dialog> <script type="module" src="/_astro/Book.astro_astro_type_script_index_0_lang.SvhK8ezw.js"></script> </body> </html>

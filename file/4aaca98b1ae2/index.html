@@ -1,0 +1,594 @@
+<!DOCTYPE html><html lang="zh-CN"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="完整中文教程：从 Python 与数学基础，到机器学习、大模型部署、Agent 与 NVIDIA 算子实践。"><title>service-validation.json · 手写与实践</title><link rel="stylesheet" href="/katex/katex.min.css"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/_astro/_..1pLf0219.css"><link rel="stylesheet" href="/_astro/Book.76Qdlfqk.css"></head> <body> <a class="skip" href="#main">跳转到正文</a> <header class="topbar" data-pagefind-ignore> <button id="menu-toggle" class="menu-toggle" aria-label="打开章节目录" aria-expanded="false" aria-controls="sidebar">☰</button> <a class="brand" href="/"><span class="brand-icon">∑</span><span>手写与实践<small>从 Python 到大模型</small></span></a> <nav class="top-links" aria-label="主导航"> <a class="github-link" href="https://github.com/cbt12123/handmade-llm/tree/main" target="_blank" rel="noopener noreferrer" aria-label="在 GitHub 查看教程仓库">GitHub ↗</a> <a href="/resources/">学习附件</a> <a href="/files/output/pdf/course-complete.pdf">完整 PDF <span>↗</span></a> <button id="search-open" class="search-trigger">搜索教程 <kbd>/</kbd></button> </nav> </header> <div id="menu-backdrop" class="menu-backdrop" hidden></div> <aside id="sidebar" class="sidebar" aria-label="章节目录" data-pagefind-ignore> <a class="nav-home" href="/">教程首页</a> <a class="nav-home" href="/overview/">阅读与运行指南</a> <section class="nav-group"> <div class="nav-group-title"><span>01</span>Python与计算基础</div>  <a class="chapter-link" href="/chapter/01/"><span>01</span>Python 基础</a><a class="chapter-link" href="/chapter/02/"><span>02</span>组织代码与数据处理</a><a class="chapter-link" href="/chapter/03/"><span>03</span>NumPy 与数据可视化</a> </section><section class="nav-group"> <div class="nav-group-title"><span>02</span>面向机器学习的数学基础</div> <a class="guide-link" href="/guide/2/">本部分运行指南</a> <a class="chapter-link" href="/chapter/04/"><span>04</span>函数与微积分入门</a><a class="chapter-link" href="/chapter/05/"><span>05</span>线性代数与向量计算</a><a class="chapter-link" href="/chapter/06/"><span>06</span>概率、统计与信息量</a><a class="chapter-link" href="/chapter/07/"><span>07</span>离散数学与算法思维</a> </section><section class="nav-group"> <div class="nav-group-title"><span>03</span>机器学习与深度学习</div> <a class="guide-link" href="/guide/3/">本部分运行指南</a> <a class="chapter-link" href="/chapter/08/"><span>08</span>机器学习任务与模型评价</a><a class="chapter-link" href="/chapter/09/"><span>09</span>模型如何学习与神经网络</a><a class="chapter-link" href="/chapter/10/"><span>10</span>PyTorch训练与模型管理</a><a class="chapter-link" href="/chapter/11/"><span>11</span>CNN与图像识别</a><a class="chapter-link" href="/chapter/12/"><span>12</span>NLP与序列建模</a><a class="chapter-link" href="/chapter/13/"><span>13</span>注意力与Transformer</a> </section><section class="nav-group"> <div class="nav-group-title"><span>04</span>大模型与部署</div> <a class="guide-link" href="/guide/4/">本部分运行指南</a> <a class="chapter-link" href="/chapter/14/"><span>14</span>语言模型与大模型结构</a><a class="chapter-link" href="/chapter/15/"><span>15</span>本地加载与对话输入</a><a class="chapter-link" href="/chapter/16/"><span>16</span>生成策略与KV缓存</a><a class="chapter-link" href="/chapter/17/"><span>17</span>资源预算、量化与参数适配</a><a class="chapter-link" href="/chapter/18/"><span>18</span>HTTP服务与部署实践</a><a class="chapter-link" href="/chapter/19/"><span>19</span>提示设计、评价与部署交付</a> </section><section class="nav-group"> <div class="nav-group-title"><span>05</span>Agent</div> <a class="guide-link" href="/guide/5/">本部分运行指南</a> <a class="chapter-link" href="/chapter/20/"><span>20</span>Agent 的组成与运行过程</a><a class="chapter-link" href="/chapter/21/"><span>21</span>编写第一个 Agent 循环</a><a class="chapter-link" href="/chapter/22/"><span>22</span>Rules：规则与执行边界</a><a class="chapter-link" href="/chapter/23/"><span>23</span>Skills：让任务方法可以复用</a><a class="chapter-link" href="/chapter/24/"><span>24</span>Knowledge：读取、检索与引用</a><a class="chapter-link" href="/chapter/25/"><span>25</span>状态、记忆与多步骤任务</a><a class="chapter-link" href="/chapter/26/"><span>26</span>组装完整课程学习助手</a><a class="chapter-link" href="/chapter/27/"><span>27</span>测试、评价与扩展</a> </section><section class="nav-group"> <div class="nav-group-title"><span>06</span>NVIDIA算子开发</div> <a class="guide-link" href="/guide/6/">本部分运行指南</a> <a class="chapter-link" href="/chapter/28/"><span>28</span>从推理瓶颈到 GPU 执行</a><a class="chapter-link" href="/chapter/29/"><span>29</span>第一个 CUDA 程序与数据布局</a><a class="chapter-link" href="/chapter/30/"><span>30</span>归约、共享内存与矩阵复用</a><a class="chapter-link" href="/chapter/31/"><span>31</span>用 Triton 实现融合 RMSNorm</a><a class="chapter-link" href="/chapter/32/"><span>32</span>Softmax、贪心选择与少算一步</a><a class="chapter-link" href="/chapter/33/"><span>33</span>性能测量与瓶颈分析</a><a class="chapter-link" href="/chapter/34/"><span>34</span>把融合算子接入真实推理</a><a class="chapter-link" href="/chapter/35/"><span>35</span>算子部署、评价与交付</a> </section><section class="nav-group"> <div class="nav-group-title"><span>07</span>扩展应用与探索</div> <a class="guide-link" href="/guide/7/">本部分运行指南</a> <a class="chapter-link" href="/chapter/36/"><span>36</span>Embedding模型的服务化部署与推理优化</a> </section> <section class="nav-group"><div class="nav-group-title">第八部分 · 附录与练习</div> <a class="chapter-link" href="/appendix/01/">环境准备与复现</a><a class="chapter-link" href="/appendix/02/">学习路线与前置自测</a><a class="chapter-link" href="/appendix/03/">读懂后续工程代码</a><a class="chapter-link" href="/appendix/04/">数学符号与计算速查</a> <a class="chapter-link" href="/resource/506997cbbc41/">章节练习与产出验收</a> <a class="chapter-link" href="/resources/">全部代码与学习附件</a> </section> <div class="sidebar-note">七个部分 · 36 章<br>按自己的节奏，从第一章开始。</div> </aside> <div class="reading-layout"> <main id="main" class="main-content"> <div class="document-meta" data-pagefind-ignore><span>学习附件</span><a href="https://github.com/cbt12123/handmade-llm/blob/main/outputs/part07/service-validation.json" target="_blank" rel="noopener noreferrer">GitHub 源文档 ↗</a><a href="/files/outputs/part07/service-validation.json" download>下载原文件 ↓</a></div> <article class="prose" data-pagefind-body data-pagefind-weight="0.3">  <h1 data-pagefind-meta="title">service-validation.json</h1><p class="source-path">outputs/part07/service-validation.json</p><pre><code class="hljs language-json"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;bge_fp32&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+    <span class="hljs-attr">&quot;parity&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+      <span class="hljs-attr">&quot;max_abs_error&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">0.0001752171665430069</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">&quot;min_cosine&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">0.9999997019767761</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">&quot;max_norm_error&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">5.960464477539063e-08</span>
+    <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;retrieval&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+      <span class="hljs-attr">&quot;top1&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span>
+        <span class="hljs-number">0</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-number">1</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-number">2</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-number">3</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-number">4</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-number">5</span>
+      <span class="hljs-punctuation">]</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">&quot;expected&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span>
+        <span class="hljs-number">0</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-number">1</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-number">2</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-number">3</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-number">4</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-number">5</span>
+      <span class="hljs-punctuation">]</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">&quot;accuracy&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">1.0</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">&quot;note&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;six hand-written educational probes, not a public retrieval benchmark&quot;</span>
+    <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;shape_checks&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span>
+      <span class="hljs-punctuation">{</span>
+        <span class="hljs-attr">&quot;batch&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">1</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;length&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">8</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;shape&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span>
+          <span class="hljs-number">1</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-number">768</span>
+        <span class="hljs-punctuation">]</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;max_abs_error&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">0.0001036226749420166</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;min_cosine&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">0.9999998807907104</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;max_norm_error&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">0.0</span>
+      <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-punctuation">{</span>
+        <span class="hljs-attr">&quot;batch&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">2</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;length&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">32</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;shape&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span>
+          <span class="hljs-number">2</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-number">768</span>
+        <span class="hljs-punctuation">]</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;max_abs_error&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">8.506700396537781e-05</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;min_cosine&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">0.9999999403953552</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;max_norm_error&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">1.1920928955078125e-07</span>
+      <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-punctuation">{</span>
+        <span class="hljs-attr">&quot;batch&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">4</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;length&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">128</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;shape&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span>
+          <span class="hljs-number">4</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-number">768</span>
+        <span class="hljs-punctuation">]</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;max_abs_error&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">8.505955338478088e-05</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;min_cosine&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">0.9999998807907104</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;max_norm_error&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">1.1920928955078125e-07</span>
+      <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-punctuation">{</span>
+        <span class="hljs-attr">&quot;batch&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">1</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;length&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">512</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;shape&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span>
+          <span class="hljs-number">1</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-number">768</span>
+        <span class="hljs-punctuation">]</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;max_abs_error&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">8.505955338478088e-05</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;min_cosine&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">0.9999998807907104</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;max_norm_error&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">1.1920928955078125e-07</span>
+      <span class="hljs-punctuation">}</span>
+    <span class="hljs-punctuation">]</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;padding_invariance&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+      <span class="hljs-attr">&quot;max_abs_error&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">0.0</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">&quot;min_cosine&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">1.0</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">&quot;max_norm_error&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">0.0</span>
+    <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;serial_http&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span>
+      <span class="hljs-punctuation">{</span>
+        <span class="hljs-attr">&quot;batch&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">1</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;length&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">32</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;milliseconds&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span>
+          <span class="hljs-number">5.936640000072657</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-number">5.7640310005808715</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-number">5.501191000803374</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-number">5.428172000392806</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-number">5.200276999858033</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-number">5.154442000275594</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-number">5.136387000675313</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-number">5.835306999870227</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-number">6.393892999767559</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-number">5.895604000215826</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-number">5.670942000506329</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-number">6.309094999778608</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-number">6.160519000331988</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-number">6.251139000596595</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-number">5.748626999775297</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-number">5.861278999873321</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-number">5.557307999879413</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-number">5.258041000161029</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-number">5.349113999727706</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-number">5.633966000459623</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-number">5.694018999747641</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-number">6.2560870001107105</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-number">5.7047889995374135</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-number">5.159739999726298</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-number">5.240892999609059</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-number">5.967775000499387</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-number">5.459205000079237</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-number">5.414707999989332</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-number">5.392982000557822</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-number">5.099107999740227</span>
+        <span class="hljs-punctuation">]</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;p50_ms&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">5.652454000482976</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;p95_ms&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">6.285241399928054</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;texts_per_second&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">177.05875659091504</span>
+      <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-punctuation">{</span>
+        <span class="hljs-attr">&quot;batch&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">8</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;length&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">128</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;milliseconds&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span>
+          <span class="hljs-number">15.551542000139307</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-number">16.361729999516683</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-number">16.33338299961906</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-number">15.233844999784196</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-number">15.824927999346983</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-number">15.315014999941923</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-number">14.963023000746034</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-number">15.244481999616255</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-number">15.680792999773985</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-number">14.555473000655184</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-number">15.353740999671572</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-number">14.440474000366521</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-number">15.3128950005339</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-number">14.698732000397285</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-number">14.770155000405794</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-number">14.99022200005129</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-number">14.638691000072868</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-number">15.602797000610735</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-number">14.90559800004121</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-number">15.510794999499922</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-number">14.889205999679689</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-number">14.971411999795237</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-number">15.867355000409589</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-number">15.304403999834904</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-number">14.99032699939562</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-number">14.512708999973256</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-number">15.53009400049632</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-number">15.152377000049455</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-number">15.654794000511174</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-number">14.945124000405485</span>
+        <span class="hljs-punctuation">]</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;p50_ms&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">15.239163499700226</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;p95_ms&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">16.1236703999748</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;texts_per_second&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">525.0421982962391</span>
+      <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-punctuation">{</span>
+        <span class="hljs-attr">&quot;batch&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">1</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;length&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">512</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;milliseconds&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span>
+          <span class="hljs-number">9.085310999580543</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-number">9.138598999925307</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-number">10.801186000207963</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-number">10.448283000187075</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-number">9.339085000647174</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-number">10.300867999831098</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-number">9.273389999179926</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-number">9.11471499966865</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-number">9.130965999247564</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-number">9.755797999787319</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-number">9.490882999671157</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-number">9.048576999703073</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-number">9.35800100069173</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-number">9.341320999737945</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-number">9.645830999943428</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-number">9.496704999946814</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-number">10.700722999899881</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-number">10.022269999353739</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-number">9.711886999866692</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-number">10.406510999928287</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-number">10.165595999751531</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-number">9.390514999722654</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-number">10.78319200041733</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-number">10.062731999823882</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-number">9.285340999667824</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-number">10.070047000226623</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-number">9.98774300023797</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-number">9.629013999983727</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-number">9.209584999553044</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-number">10.68919299996196</span>
+        <span class="hljs-punctuation">]</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;p50_ms&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">9.637422499963577</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;p95_ms&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">10.746080950184478</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;texts_per_second&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">102.4296770089559</span>
+      <span class="hljs-punctuation">}</span>
+    <span class="hljs-punctuation">]</span>
+  <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;bge_fp16&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+    <span class="hljs-attr">&quot;parity&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+      <span class="hljs-attr">&quot;max_abs_error&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">0.0007221102714538574</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">&quot;min_cosine&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">0.999992311000824</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">&quot;max_norm_error&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">0.0005192160606384277</span>
+    <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;retrieval&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+      <span class="hljs-attr">&quot;top1&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span>
+        <span class="hljs-number">0</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-number">1</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-number">2</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-number">3</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-number">4</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-number">5</span>
+      <span class="hljs-punctuation">]</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">&quot;expected&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span>
+        <span class="hljs-number">0</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-number">1</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-number">2</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-number">3</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-number">4</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-number">5</span>
+      <span class="hljs-punctuation">]</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">&quot;accuracy&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">1.0</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">&quot;note&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;six hand-written educational probes, not a public retrieval benchmark&quot;</span>
+    <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;shape_checks&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span>
+      <span class="hljs-punctuation">{</span>
+        <span class="hljs-attr">&quot;batch&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">1</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;length&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">8</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;shape&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span>
+          <span class="hljs-number">1</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-number">768</span>
+        <span class="hljs-punctuation">]</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;max_abs_error&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">0.0003890283405780792</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;min_cosine&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">0.9999946355819702</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;max_norm_error&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">0.0004830360412597656</span>
+      <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-punctuation">{</span>
+        <span class="hljs-attr">&quot;batch&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">2</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;length&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">32</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;shape&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span>
+          <span class="hljs-number">2</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-number">768</span>
+        <span class="hljs-punctuation">]</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;max_abs_error&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">0.0004762709140777588</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;min_cosine&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">0.9999945163726807</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;max_norm_error&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">8.52346420288086e-05</span>
+      <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-punctuation">{</span>
+        <span class="hljs-attr">&quot;batch&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">4</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;length&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">128</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;shape&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span>
+          <span class="hljs-number">4</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-number">768</span>
+        <span class="hljs-punctuation">]</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;max_abs_error&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">0.0009645819664001465</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;min_cosine&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">0.9999916553497314</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;max_norm_error&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">0.00029599666595458984</span>
+      <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-punctuation">{</span>
+        <span class="hljs-attr">&quot;batch&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">1</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;length&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">512</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;shape&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span>
+          <span class="hljs-number">1</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-number">768</span>
+        <span class="hljs-punctuation">]</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;max_abs_error&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">0.0005629360675811768</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;min_cosine&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">0.9999918937683105</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;max_norm_error&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">0.0003192424774169922</span>
+      <span class="hljs-punctuation">}</span>
+    <span class="hljs-punctuation">]</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;padding_invariance&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+      <span class="hljs-attr">&quot;max_abs_error&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">0.000732421875</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">&quot;min_cosine&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">0.9999902248382568</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">&quot;max_norm_error&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">6.020069122314453e-05</span>
+    <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;serial_http&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span>
+      <span class="hljs-punctuation">{</span>
+        <span class="hljs-attr">&quot;batch&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">1</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;length&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">32</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;milliseconds&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span>
+          <span class="hljs-number">3.180808000252</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-number">3.098808000686404</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-number">3.1410520005010767</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-number">3.237726999941515</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-number">3.3325140002489206</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-number">3.401549000045634</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-number">3.2808380001370097</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-number">3.883674999997311</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-number">3.575718999854871</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-number">3.0914930002836627</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-number">3.0256559994086274</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-number">3.32027999957063</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-number">4.003840999757813</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-number">3.380844000275829</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-number">3.540337000231375</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-number">3.2254969992209226</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-number">3.4629289993972634</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-number">3.0244489998949575</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-number">3.039029000319715</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-number">3.1292379999285913</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-number">3.2370729995818692</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-number">3.3383809995939373</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-number">3.0235399999583024</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-number">3.127105999737978</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-number">3.617786999711825</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-number">3.758294999897771</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-number">4.2066830001203925</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-number">3.64756699946156</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-number">3.8719370004400844</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-number">3.495222000310605</span>
+        <span class="hljs-punctuation">]</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;p50_ms&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">3.3263969999097753</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;p95_ms&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">3.9497662998655865</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;texts_per_second&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">294.98561620994036</span>
+      <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-punctuation">{</span>
+        <span class="hljs-attr">&quot;batch&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">8</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;length&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">128</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;milliseconds&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span>
+          <span class="hljs-number">7.788638000420178</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-number">7.42591999915021</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-number">7.582041999739886</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-number">8.353547000297112</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-number">7.5804219995916355</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-number">8.042716000090877</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-number">7.743922999907227</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-number">7.358354999269068</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-number">7.533168000009027</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-number">8.022634000553808</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-number">7.8185439997469075</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-number">7.55549399946176</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-number">7.632723999449809</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-number">9.155299000667583</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-number">8.093481000287284</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-number">7.32104199960304</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-number">8.314041000630823</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-number">7.68212200000562</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-number">7.621568000104162</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-number">8.378015999369381</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-number">8.14661700042052</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-number">8.425773000453773</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-number">8.103133000076923</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-number">7.521251999605738</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-number">7.581067000501207</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-number">7.942851999359846</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-number">8.17140900016966</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-number">7.986632000211102</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-number">8.082803999968746</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-number">8.972551000624662</span>
+        <span class="hljs-punctuation">]</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;p50_ms&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">7.880697999553377</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;p95_ms&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">8.72650090054776</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;texts_per_second&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">1008.667030297805</span>
+      <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-punctuation">{</span>
+        <span class="hljs-attr">&quot;batch&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">1</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;length&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">512</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;milliseconds&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span>
+          <span class="hljs-number">4.633821999959764</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-number">5.2242080000723945</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-number">5.081452999547764</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-number">5.129617000420694</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-number">5.19279399941297</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-number">4.633509000086633</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-number">4.402385000503273</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-number">5.967332000182068</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-number">5.495286000041233</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-number">4.880840999248903</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-number">5.397099000219896</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-number">5.119861000821402</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-number">4.505158999563719</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-number">4.794984000000113</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-number">5.172357999981614</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-number">5.352006999601144</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-number">5.529731000024185</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-number">5.290924000291852</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-number">4.289800999686122</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-number">4.593841999849246</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-number">5.926768999415799</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-number">5.085831999167567</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-number">5.3194649999568355</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-number">5.345413999748416</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-number">5.095767000057094</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-number">4.454197999621101</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-number">5.445249000331387</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-number">5.464536000545195</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-number">4.581884999424801</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-number">5.227016999924672</span>
+        <span class="hljs-punctuation">]</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;p50_ms&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">5.150987500201154</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;p95_ms&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">5.748101899689572</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;texts_per_second&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">196.54970747310827</span>
+      <span class="hljs-punctuation">}</span>
+    <span class="hljs-punctuation">]</span>
+  <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;tf&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+    <span class="hljs-attr">&quot;parity&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+      <span class="hljs-attr">&quot;max_abs_error&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">4.540383815765381e-05</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">&quot;min_cosine&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">0.9999999403953552</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">&quot;max_norm_error&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">1.1920928955078125e-07</span>
+    <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;retrieval&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+      <span class="hljs-attr">&quot;top1&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span>
+        <span class="hljs-number">0</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-number">1</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-number">2</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-number">3</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-number">4</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-number">5</span>
+      <span class="hljs-punctuation">]</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">&quot;expected&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span>
+        <span class="hljs-number">0</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-number">1</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-number">2</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-number">3</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-number">4</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-number">5</span>
+      <span class="hljs-punctuation">]</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">&quot;accuracy&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">1.0</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">&quot;note&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;six hand-written educational probes, not a public retrieval benchmark&quot;</span>
+    <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;shape_checks&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span>
+      <span class="hljs-punctuation">{</span>
+        <span class="hljs-attr">&quot;batch&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">1</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;length&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">8</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;shape&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span>
+          <span class="hljs-number">1</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-number">768</span>
+        <span class="hljs-punctuation">]</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;max_abs_error&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">1.0710209608078003e-07</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;min_cosine&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">1.0000001192092896</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;max_norm_error&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">5.960464477539063e-08</span>
+      <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-punctuation">{</span>
+        <span class="hljs-attr">&quot;batch&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">2</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;length&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">32</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;shape&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span>
+          <span class="hljs-number">2</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-number">768</span>
+        <span class="hljs-punctuation">]</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;max_abs_error&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">3.550201654434204e-05</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;min_cosine&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">1.0000001192092896</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;max_norm_error&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">5.960464477539063e-08</span>
+      <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-punctuation">{</span>
+        <span class="hljs-attr">&quot;batch&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">4</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;length&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">128</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;shape&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span>
+          <span class="hljs-number">4</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-number">768</span>
+        <span class="hljs-punctuation">]</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;max_abs_error&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">4.032999277114868e-05</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;min_cosine&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">1.0</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;max_norm_error&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">5.960464477539063e-08</span>
+      <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-punctuation">{</span>
+        <span class="hljs-attr">&quot;batch&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">1</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;length&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">512</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;shape&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span>
+          <span class="hljs-number">1</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-number">768</span>
+        <span class="hljs-punctuation">]</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;max_abs_error&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">4.032999277114868e-05</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;min_cosine&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">1.0</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;max_norm_error&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">5.960464477539063e-08</span>
+      <span class="hljs-punctuation">}</span>
+    <span class="hljs-punctuation">]</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;padding_invariance&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+      <span class="hljs-attr">&quot;max_abs_error&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">3.0256807804107666e-05</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">&quot;min_cosine&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">1.0</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">&quot;max_norm_error&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">0.0</span>
+    <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;serial_http&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span>
+      <span class="hljs-punctuation">{</span>
+        <span class="hljs-attr">&quot;batch&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">1</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;length&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">32</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;milliseconds&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span>
+          <span class="hljs-number">36.36056199957238</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-number">34.907047000160674</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-number">34.08919899993634</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-number">37.88953799994488</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-number">34.02564299994992</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-number">35.75417599950015</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-number">36.16483600035281</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-number">35.775523000666</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-number">35.98559199963347</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-number">40.518210000300314</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-number">35.85497999938525</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-number">35.91094100011105</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-number">36.141807000603876</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-number">38.61290199984069</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-number">37.012795000009646</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-number">36.15730599995004</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-number">36.327271000118344</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-number">36.243217999981425</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-number">37.0266800000536</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-number">37.39380500064726</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-number">38.52533899953414</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-number">33.565665000423905</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-number">34.11698899981275</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-number">34.40022599988879</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-number">40.61556600026961</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-number">37.227316000098654</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-number">37.800643000082346</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-number">43.57784300009371</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-number">38.57820799930778</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-number">37.835297000128776</span>
+        <span class="hljs-punctuation">]</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;p50_ms&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">36.285244500049885</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;p95_ms&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">40.57175580028343</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;texts_per_second&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">27.16419094508285</span>
+      <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-punctuation">{</span>
+        <span class="hljs-attr">&quot;batch&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">8</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;length&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">128</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;milliseconds&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span>
+          <span class="hljs-number">54.68943899995793</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-number">55.04016499980935</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-number">51.93945100018027</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-number">57.21694300063973</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-number">57.80678300016007</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-number">57.21267499939131</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-number">58.9786330001516</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-number">58.648672999879636</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-number">55.05825199998071</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-number">55.88607099980436</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-number">52.06774500038591</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-number">53.706810000221594</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-number">52.01321500044287</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-number">52.772541000194906</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-number">54.741727999498835</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-number">53.67872799979523</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-number">51.47815000054834</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-number">48.66838199995982</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-number">48.86128500038467</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-number">52.57782799981214</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-number">52.06606100000499</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-number">53.05839499942522</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-number">54.07717399975809</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-number">52.674937000119826</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-number">52.78849700061983</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-number">53.25046300004033</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-number">51.473124000040116</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-number">52.136858999801916</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-number">53.810166000403115</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-number">51.413989999673504</span>
+        <span class="hljs-punctuation">]</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;p50_ms&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">53.15442899973277</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;p95_ms&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">58.26982250000583</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;texts_per_second&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">149.08747627712347</span>
+      <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-punctuation">{</span>
+        <span class="hljs-attr">&quot;batch&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">1</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;length&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">512</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;milliseconds&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span>
+          <span class="hljs-number">41.128721999484696</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-number">43.526745999770355</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-number">44.36363000058918</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-number">44.005056000059994</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-number">42.25293499985128</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-number">42.47153699998307</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-number">43.48400999970181</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-number">41.52887700001884</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-number">42.01861999990797</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-number">43.02129500047158</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-number">42.7257669998653</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-number">45.577341000353044</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-number">43.15085000052932</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-number">43.58130900072865</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-number">43.65755300023011</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-number">44.62633999992249</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-number">42.29426900019462</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-number">45.73778200028755</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-number">42.300148000322224</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-number">43.235628000729776</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-number">44.398877000276116</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-number">44.85183599990705</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-number">44.56930900050793</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-number">43.84940799991455</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-number">42.01017200011847</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-number">43.63631999967765</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-number">44.44118100036576</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-number">40.53976300019713</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-number">42.08668600040255</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-number">42.68866699931095</span>
+        <span class="hljs-punctuation">]</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;p50_ms&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">43.35981900021579</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;p95_ms&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">45.25086375015235</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;texts_per_second&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">23.116743730658524</span>
+      <span class="hljs-punctuation">}</span>
+    <span class="hljs-punctuation">]</span>
+  <span class="hljs-punctuation">}</span>
+<span class="hljs-punctuation">}</span>
+</code></pre> </article>  <footer class="page-footer" data-pagefind-ignore>从 Python 基础到大模型应用与算子开发 <a href="https://github.com/cbt12123/handmade-llm/tree/main" target="_blank" rel="noopener noreferrer">GitHub ↗</a></footer> </main> <aside class="page-toc" aria-label="本页目录" data-pagefind-ignore>  <a class="back-top" href="#main">回到顶部 ↑</a> </aside> </div> <dialog id="search-dialog" aria-label="搜索完整教程"> <div class="dialog-head"><strong>搜索教程</strong><button id="search-close" aria-label="关闭搜索">✕</button></div> <div id="search"></div><p class="search-hint">输入关键词，查找正文、公式说明、练习和附件。</p> </dialog> <dialog id="image-dialog" aria-label="查看大图"><button id="image-close" aria-label="关闭图片">✕</button><img alt=""><p></p></dialog> <script type="module" src="/_astro/Book.astro_astro_type_script_index_0_lang.SvhK8ezw.js"></script> </body> </html>
