@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="zh-CN"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="完整中文教程：从 Python 与数学基础，到机器学习、大模型部署、Agent 与 NVIDIA 算子实践。"><title>第36章 Embedding模型的服务化部署与推理优化 · 手写与实践</title><link rel="stylesheet" href="/katex/katex.min.css"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/_astro/_..1pLf0219.css"><link rel="stylesheet" href="/_astro/Book.76Qdlfqk.css"></head> <body> <a class="skip" href="#main">跳转到正文</a> <header class="topbar" data-pagefind-ignore> <button id="menu-toggle" class="menu-toggle" aria-label="打开章节目录" aria-expanded="false" aria-controls="sidebar">☰</button> <a class="brand" href="/"><span class="brand-icon">∑</span><span>手写与实践<small>从 Python 到大模型</small></span></a> <nav class="top-links" aria-label="主导航"> <a class="github-link" href="https://github.com/cbt12123/handmade-llm/tree/main" target="_blank" rel="noopener noreferrer" aria-label="在 GitHub 查看教程仓库">GitHub ↗</a> <a href="/resources/">学习附件</a> <a href="/files/output/pdf/course-complete.pdf">完整 PDF <span>↗</span></a> <button id="search-open" class="search-trigger">搜索教程 <kbd>/</kbd></button> </nav> </header> <div id="menu-backdrop" class="menu-backdrop" hidden></div> <aside id="sidebar" class="sidebar" aria-label="章节目录" data-pagefind-ignore> <a class="nav-home" href="/">教程首页</a> <a class="nav-home" href="/overview/">阅读与运行指南</a> <section class="nav-group"> <div class="nav-group-title"><span>01</span>Python与计算基础</div>  <a class="chapter-link" href="/chapter/01/"><span>01</span>Python 基础</a><a class="chapter-link" href="/chapter/02/"><span>02</span>组织代码与数据处理</a><a class="chapter-link" href="/chapter/03/"><span>03</span>NumPy 与数据可视化</a> </section><section class="nav-group"> <div class="nav-group-title"><span>02</span>面向机器学习的数学基础</div> <a class="guide-link" href="/guide/2/">本部分运行指南</a> <a class="chapter-link" href="/chapter/04/"><span>04</span>函数与微积分入门</a><a class="chapter-link" href="/chapter/05/"><span>05</span>线性代数与向量计算</a><a class="chapter-link" href="/chapter/06/"><span>06</span>概率、统计与信息量</a><a class="chapter-link" href="/chapter/07/"><span>07</span>离散数学与算法思维</a> </section><section class="nav-group"> <div class="nav-group-title"><span>03</span>机器学习与深度学习</div> <a class="guide-link" href="/guide/3/">本部分运行指南</a> <a class="chapter-link" href="/chapter/08/"><span>08</span>机器学习任务与模型评价</a><a class="chapter-link" href="/chapter/09/"><span>09</span>模型如何学习与神经网络</a><a class="chapter-link" href="/chapter/10/"><span>10</span>PyTorch训练与模型管理</a><a class="chapter-link" href="/chapter/11/"><span>11</span>CNN与图像识别</a><a class="chapter-link" href="/chapter/12/"><span>12</span>NLP与序列建模</a><a class="chapter-link" href="/chapter/13/"><span>13</span>注意力与Transformer</a> </section><section class="nav-group"> <div class="nav-group-title"><span>04</span>大模型与部署</div> <a class="guide-link" href="/guide/4/">本部分运行指南</a> <a class="chapter-link" href="/chapter/14/"><span>14</span>语言模型与大模型结构</a><a class="chapter-link" href="/chapter/15/"><span>15</span>本地加载与对话输入</a><a class="chapter-link" href="/chapter/16/"><span>16</span>生成策略与KV缓存</a><a class="chapter-link" href="/chapter/17/"><span>17</span>资源预算、量化与参数适配</a><a class="chapter-link" href="/chapter/18/"><span>18</span>HTTP服务与部署实践</a><a class="chapter-link" href="/chapter/19/"><span>19</span>提示设计、评价与部署交付</a> </section><section class="nav-group"> <div class="nav-group-title"><span>05</span>Agent</div> <a class="guide-link" href="/guide/5/">本部分运行指南</a> <a class="chapter-link" href="/chapter/20/"><span>20</span>Agent 的组成与运行过程</a><a class="chapter-link" href="/chapter/21/"><span>21</span>编写第一个 Agent 循环</a><a class="chapter-link" href="/chapter/22/"><span>22</span>Rules：规则与执行边界</a><a class="chapter-link" href="/chapter/23/"><span>23</span>Skills：让任务方法可以复用</a><a class="chapter-link" href="/chapter/24/"><span>24</span>Knowledge：读取、检索与引用</a><a class="chapter-link" href="/chapter/25/"><span>25</span>状态、记忆与多步骤任务</a><a class="chapter-link" href="/chapter/26/"><span>26</span>组装完整课程学习助手</a><a class="chapter-link" href="/chapter/27/"><span>27</span>测试、评价与扩展</a> </section><section class="nav-group"> <div class="nav-group-title"><span>06</span>NVIDIA算子开发</div> <a class="guide-link" href="/guide/6/">本部分运行指南</a> <a class="chapter-link" href="/chapter/28/"><span>28</span>从推理瓶颈到 GPU 执行</a><a class="chapter-link" href="/chapter/29/"><span>29</span>第一个 CUDA 程序与数据布局</a><a class="chapter-link" href="/chapter/30/"><span>30</span>归约、共享内存与矩阵复用</a><a class="chapter-link" href="/chapter/31/"><span>31</span>用 Triton 实现融合 RMSNorm</a><a class="chapter-link" href="/chapter/32/"><span>32</span>Softmax、贪心选择与少算一步</a><a class="chapter-link" href="/chapter/33/"><span>33</span>性能测量与瓶颈分析</a><a class="chapter-link" href="/chapter/34/"><span>34</span>把融合算子接入真实推理</a><a class="chapter-link" href="/chapter/35/"><span>35</span>算子部署、评价与交付</a> </section><section class="nav-group"> <div class="nav-group-title"><span>07</span>扩展应用与探索</div> <a class="guide-link" href="/guide/7/">本部分运行指南</a> <a class="chapter-link active" href="/chapter/36/" aria-current="page"><span>36</span>Embedding模型的服务化部署与推理优化</a> </section> <section class="nav-group"><div class="nav-group-title">第八部分 · 附录与练习</div> <a class="chapter-link" href="/appendix/01/">环境准备与复现</a><a class="chapter-link" href="/appendix/02/">学习路线与前置自测</a><a class="chapter-link" href="/appendix/03/">读懂后续工程代码</a><a class="chapter-link" href="/appendix/04/">数学符号与计算速查</a> <a class="chapter-link" href="/resource/506997cbbc41/">章节练习与产出验收</a> <a class="chapter-link" href="/resources/">全部代码与学习附件</a> </section> <div class="sidebar-note">七个部分 · 36 章<br>按自己的节奏，从第一章开始。</div> </aside> <div class="reading-layout"> <main id="main" class="main-content"> <div class="document-meta" data-pagefind-ignore><span>第 36 章</span><a href="https://github.com/cbt12123/handmade-llm/blob/main/%E7%AC%AC%E4%B8%83%E9%83%A8%E5%88%86-%E6%89%A9%E5%B1%95%E5%BA%94%E7%94%A8%E4%B8%8E%E6%8E%A2%E7%B4%A2/36-Embedding%E6%A8%A1%E5%9E%8B%E7%9A%84%E6%9C%8D%E5%8A%A1%E5%8C%96%E9%83%A8%E7%BD%B2%E4%B8%8E%E6%8E%A8%E7%90%86%E4%BC%98%E5%8C%96.md" target="_blank" rel="noopener noreferrer">GitHub 源文档 ↗</a></div> <details class="mobile-toc" data-pagefind-ignore><summary>本页目录</summary><a href="#从一句问题到一组向量">从一句问题到一组向量</a><a href="#先固定正确的输入输出约定">先固定正确的输入输出约定</a><a href="#环境与可复现产物">环境与可复现产物</a><a href="#建立pytorch基线再导出onnx">建立PyTorch基线，再导出ONNX</a><a href="#路线一构建tensorrt-engine">路线一：构建TensorRT engine</a><a href="#用triton-inference-server提供服务">用Triton Inference Server提供服务</a><a href="#路线二把同源权重转成tensorflow">路线二：把同源权重转成TensorFlow</a><a href="#用tensorflow-serving加载与调用">用TensorFlow Serving加载与调用</a><a href="#正确性性能与应用效果分别验收">正确性、性能与应用效果分别验收</a><a href="#接入课程检索与交付">接入课程检索与交付</a><a href="#实测记录与阅读入口">实测记录与阅读入口</a><a href="#自己完成一次验收">自己完成一次验收</a></details><article class="prose" data-pagefind-body data-pagefind-weight="1">  <h1 id="第36章-embedding模型的服务化部署与推理优化" data-pagefind-meta="title">第36章 Embedding模型的服务化部署与推理优化</h1>
+<!DOCTYPE html><html lang="zh-CN"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="完整中文教程：从 Python 与数学基础，到机器学习、大模型部署、Agent 与 NVIDIA 算子实践。"><title>第36章 Embedding模型的服务化部署与推理优化 · 手写与实践</title><link rel="stylesheet" href="/katex/katex.min.css"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/_astro/_..1pLf0219.css"><link rel="stylesheet" href="/_astro/Book.76Qdlfqk.css"></head> <body> <a class="skip" href="#main">跳转到正文</a> <header class="topbar" data-pagefind-ignore> <button id="menu-toggle" class="menu-toggle" aria-label="打开章节目录" aria-expanded="false" aria-controls="sidebar">☰</button> <a class="brand" href="/"><span class="brand-icon">∑</span><span>手写与实践<small>从 Python 到大模型</small></span></a> <nav class="top-links" aria-label="主导航"> <a class="github-link" href="https://github.com/cbt12123/handmade-llm/tree/main" target="_blank" rel="noopener noreferrer" aria-label="在 GitHub 查看教程仓库">GitHub ↗</a> <a href="/resources/">学习附件</a> <a href="/files/output/pdf/course-complete.pdf">完整 PDF <span>↗</span></a> <button id="search-open" class="search-trigger">搜索教程 <kbd>/</kbd></button> </nav> </header> <div id="menu-backdrop" class="menu-backdrop" hidden></div> <aside id="sidebar" class="sidebar" aria-label="章节目录" data-pagefind-ignore> <a class="nav-home" href="/">教程首页</a> <a class="nav-home" href="/overview/">阅读与运行指南</a> <section class="nav-group"> <div class="nav-group-title"><span>01</span>Python与计算基础</div>  <a class="chapter-link" href="/chapter/01/"><span>01</span>Python 基础</a><a class="chapter-link" href="/chapter/02/"><span>02</span>组织代码与数据处理</a><a class="chapter-link" href="/chapter/03/"><span>03</span>NumPy 与数据可视化</a> </section><section class="nav-group"> <div class="nav-group-title"><span>02</span>面向机器学习的数学基础</div> <a class="guide-link" href="/guide/2/">本部分运行指南</a> <a class="chapter-link" href="/chapter/04/"><span>04</span>函数与微积分入门</a><a class="chapter-link" href="/chapter/05/"><span>05</span>线性代数与向量计算</a><a class="chapter-link" href="/chapter/06/"><span>06</span>概率、统计与信息量</a><a class="chapter-link" href="/chapter/07/"><span>07</span>离散数学与算法思维</a> </section><section class="nav-group"> <div class="nav-group-title"><span>03</span>机器学习与深度学习</div> <a class="guide-link" href="/guide/3/">本部分运行指南</a> <a class="chapter-link" href="/chapter/08/"><span>08</span>机器学习任务与模型评价</a><a class="chapter-link" href="/chapter/09/"><span>09</span>模型如何学习与神经网络</a><a class="chapter-link" href="/chapter/10/"><span>10</span>PyTorch训练与模型管理</a><a class="chapter-link" href="/chapter/11/"><span>11</span>CNN与图像识别</a><a class="chapter-link" href="/chapter/12/"><span>12</span>NLP与序列建模</a><a class="chapter-link" href="/chapter/13/"><span>13</span>注意力与Transformer</a> </section><section class="nav-group"> <div class="nav-group-title"><span>04</span>大模型与部署</div> <a class="guide-link" href="/guide/4/">本部分运行指南</a> <a class="chapter-link" href="/chapter/14/"><span>14</span>语言模型与大模型结构</a><a class="chapter-link" href="/chapter/15/"><span>15</span>本地加载与对话输入</a><a class="chapter-link" href="/chapter/16/"><span>16</span>生成策略与KV缓存</a><a class="chapter-link" href="/chapter/17/"><span>17</span>资源预算、量化与参数适配</a><a class="chapter-link" href="/chapter/18/"><span>18</span>HTTP服务与部署实践</a><a class="chapter-link" href="/chapter/19/"><span>19</span>提示设计、评价与部署交付</a> </section><section class="nav-group"> <div class="nav-group-title"><span>05</span>Agent</div> <a class="guide-link" href="/guide/5/">本部分运行指南</a> <a class="chapter-link" href="/chapter/20/"><span>20</span>Agent 的组成与运行过程</a><a class="chapter-link" href="/chapter/21/"><span>21</span>编写第一个 Agent 循环</a><a class="chapter-link" href="/chapter/22/"><span>22</span>Rules：规则与执行边界</a><a class="chapter-link" href="/chapter/23/"><span>23</span>Skills：让任务方法可以复用</a><a class="chapter-link" href="/chapter/24/"><span>24</span>Knowledge：读取、检索与引用</a><a class="chapter-link" href="/chapter/25/"><span>25</span>状态、记忆与多步骤任务</a><a class="chapter-link" href="/chapter/26/"><span>26</span>组装完整课程学习助手</a><a class="chapter-link" href="/chapter/27/"><span>27</span>测试、评价与扩展</a> </section><section class="nav-group"> <div class="nav-group-title"><span>06</span>NVIDIA算子开发</div> <a class="guide-link" href="/guide/6/">本部分运行指南</a> <a class="chapter-link" href="/chapter/28/"><span>28</span>从推理瓶颈到 GPU 执行</a><a class="chapter-link" href="/chapter/29/"><span>29</span>第一个 CUDA 程序与数据布局</a><a class="chapter-link" href="/chapter/30/"><span>30</span>归约、共享内存与矩阵复用</a><a class="chapter-link" href="/chapter/31/"><span>31</span>用 Triton 实现融合 RMSNorm</a><a class="chapter-link" href="/chapter/32/"><span>32</span>Softmax、贪心选择与少算一步</a><a class="chapter-link" href="/chapter/33/"><span>33</span>性能测量与瓶颈分析</a><a class="chapter-link" href="/chapter/34/"><span>34</span>把融合算子接入真实推理</a><a class="chapter-link" href="/chapter/35/"><span>35</span>算子部署、评价与交付</a> </section><section class="nav-group"> <div class="nav-group-title"><span>07</span>扩展应用与探索</div> <a class="guide-link" href="/guide/7/">本部分运行指南</a> <a class="chapter-link active" href="/chapter/36/" aria-current="page"><span>36</span>Embedding模型的服务化部署与推理优化</a> </section> <section class="nav-group"><div class="nav-group-title">第八部分 · 附录与练习</div> <a class="chapter-link" href="/appendix/01/">环境准备与复现</a><a class="chapter-link" href="/appendix/02/">学习路线与前置自测</a><a class="chapter-link" href="/appendix/03/">读懂后续工程代码</a><a class="chapter-link" href="/appendix/04/">数学符号与计算速查</a> <a class="chapter-link" href="/resource/506997cbbc41/">章节练习与产出验收</a> <a class="chapter-link" href="/resources/">全部代码与学习附件</a> </section> <div class="sidebar-note">七个部分 · 36 章<br>按自己的节奏，从第一章开始。</div> </aside> <div class="reading-layout"> <main id="main" class="main-content"> <div class="document-meta" data-pagefind-ignore><span>第 36 章</span><a href="https://github.com/cbt12123/handmade-llm/blob/main/%E7%AC%AC%E4%B8%83%E9%83%A8%E5%88%86-%E6%89%A9%E5%B1%95%E5%BA%94%E7%94%A8%E4%B8%8E%E6%8E%A2%E7%B4%A2/36-Embedding%E6%A8%A1%E5%9E%8B%E7%9A%84%E6%9C%8D%E5%8A%A1%E5%8C%96%E9%83%A8%E7%BD%B2%E4%B8%8E%E6%8E%A8%E7%90%86%E4%BC%98%E5%8C%96.md" target="_blank" rel="noopener noreferrer">GitHub 源文档 ↗</a></div> <details class="mobile-toc" data-pagefind-ignore><summary>本页目录</summary><a href="#从一句问题到一组向量">从一句问题到一组向量</a><a href="#先固定正确的输入输出约定">先固定正确的输入输出约定</a><a href="#环境与可复现产物">环境与可复现产物</a><a href="#建立pytorch基线再导出onnx">建立PyTorch基线，再导出ONNX</a><a href="#路线一构建tensorrt-engine">路线一：构建TensorRT engine</a><a href="#用triton-inference-server提供服务">用Triton Inference Server提供服务</a><a href="#路线二把同源权重转成tensorflow">路线二：把同源权重转成TensorFlow</a><a href="#用tensorflow-serving加载与调用">用TensorFlow Serving加载与调用</a><a href="#优化先从哪里下手拆开一次请求的成本">优化先从哪里下手：拆开一次请求的成本</a><a href="#优化一用fp16减少计算与权重存储成本">优化一：用FP16减少计算与权重存储成本</a><a href="#优化二短文本不要一律补到512">优化二：短文本不要一律补到512</a><a href="#优化三用动态批处理提高并发下的gpu利用率">优化三：用动态批处理提高并发下的GPU利用率</a><a href="#这三步优化最后交付什么">这三步优化最后交付什么</a><a href="#正确性性能与应用效果分别验收">正确性、性能与应用效果分别验收</a><a href="#接入课程检索与交付">接入课程检索与交付</a><a href="#实测记录与阅读入口">实测记录与阅读入口</a><a href="#自己完成一次验收">自己完成一次验收</a></details><article class="prose" data-pagefind-body data-pagefind-weight="1">  <h1 id="第36章-embedding模型的服务化部署与推理优化" data-pagefind-meta="title">第36章 Embedding模型的服务化部署与推理优化</h1>
 <p>这一章完成一个完整专题：把同一个中文Embedding模型变成可调用服务，用它检索课程资料，再检验转换和优化有没有改变结果。我们走两条路线：PyTorch → ONNX → TensorRT → Triton Inference Server，以及同源PyTorch权重 → TensorFlow → SavedModel → TensorFlow Serving。</p>
 <p>两条路线共享模型权重、文本处理规则和评价输入。读者可以先完成一条，再通过另一条理解执行引擎与服务框架各自负责什么。完整脚本和环境入口见<a href="/resource/93803d71e0fc/">部署附件</a>。本章不是用生成模型回答问题，也不训练新的Embedding模型。</p>
 <p><img src="/files/images/part07-embedding-routes.png" alt="BGE两条部署路线与共同验收指标" loading="lazy" decoding="async"></p>
@@ -98,6 +98,151 @@ curl --fail http://127.0.0.1:18500/v2/models/bge_fp16/ready
 <p>上面的token只是说明张量结构；正式实验必须使用tokenizer生成的输入，不能靠手写词表ID评价模型效果。三组张量的batch与sequence应一致。多输出和单输出签名的JSON响应形式可能不同，客户端按实际响应解析。</p>
 <p>需要区分CPU转换与GPU服务：为了降低转换环境依赖，TF导出可以在CPU完成；服务是否真的使用GPU，必须依据TF Serving启动日志中的GPU设备与运行证据判断。安装了GPU标签的镜像，不等于每次运算都在GPU执行。</p>
 <p>TF Serving的线程池、batching配置和GPU内存设置也会影响结果。两套服务器不是只换一个URL就能在默认设置下做严格公平的速度排名。先给出可复现设置，再解释比较范围。</p>
+<h2 id="优化先从哪里下手拆开一次请求的成本">优化先从哪里下手：拆开一次请求的成本</h2>
+<p>服务能返回向量，只证明部署成功。优化必须回答：改了哪一项，减少了哪一段开销，在相同输入和精度约束下获得了什么收益。这里沿用上一节已部署的模型，不更换权重来制造更快的结果。</p>
+<p>一次原始文本请求至少经历分词、客户端编码与传输、服务排队、GPU计算、响应传输与解析。前面的HTTP测量从已经分词的输入开始，因此没有覆盖CPU分词。<code>trtexec</code>报告中的GPU Compute Time又比HTTP口径更窄。两组时间不能直接相减，声称差值就是网络开销：它们不一定使用相同连接、执行调度和计时方法。</p>
+<table>
+<thead>
+<tr>
+<th>观察到的问题</th>
+<th>优先修改什么</th>
+<th>用什么验证</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>同一B、S下，GPU计算占主要时间</td>
+<td>FP16与执行计划</td>
+<td>同形状原生GPU计算时间、向量误差</td>
+</tr>
+<tr>
+<td>短文本也被补到512 token</td>
+<td>长度分桶，减少masked padding</td>
+<td>有效/补齐token数、同一批文本完成时间</td>
+</tr>
+<tr>
+<td>并发很多，实际执行batch仍接近1</td>
+<td>动态合批与等待窗口</td>
+<td>生效配置、执行计数、吞吐与P95</td>
+</tr>
+<tr>
+<td>GPU计算很快，但原始文本接口仍慢</td>
+<td>分词、JSON、连接与拷贝</td>
+<td>分阶段计时；暂不把gRPC当作必然提速</td>
+</tr>
+</tbody>
+</table>
+<p>下面逐个改变变量。先比较FP32与FP16，固定输入形状；再固定FP16 engine，改变padding；最后固定长度与engine，改变服务调度。不把三次实验的加速比相乘当作系统总收益。</p>
+<h2 id="优化一用fp16减少计算与权重存储成本">优化一：用FP16减少计算与权重存储成本</h2>
+<p>第一步不是换成更小的模型，而是保留BGE-base权重与输出定义，改变TensorRT构建精度。构建脚本中的实际开关如下：</p>
+<pre><code class="language-python">config = builder.create_builder_config()
+config.set_memory_pool_limit(trt.MemoryPoolType.WORKSPACE, <span class="hljs-number">2</span> &lt;&lt; <span class="hljs-number">30</span>)
+<span class="hljs-keyword">if</span> args.fp16:
+    config.set_flag(trt.BuilderFlag.FP16)
+</code></pre>
+<p>它允许构建器选用FP16实现，不表示每一层、每个输出都必须是FP16。模型输出仍为FP32，内部选用的实现仍需通过误差测试。FP32对照没有关闭TF32，因此不要把它称为严格禁用低精度乘法的科学基线。</p>
+<p>用同一ONNX分别构建两份engine，再用同一tokenizer生成的B=8、S=128输入运行原生工具。完整命令见<a href="/file/e1ab8f4a286a/">GPU测量脚本</a>，输出见章末原生日志。本次GPU计算中位数从10.2164ms降至3.36537ms，约3.04倍；engine从408.60MB降至207.46MB，减少约49.2%。这两项分别描述执行速度和磁盘产物大小，不能直接推出服务显存减半。</p>
+<p>再检查服务层能否保留这项收益：同为B=8、S=128，串行HTTP P50从15.24ms降至7.88ms，约1.93倍。该口径包含额外的编码和传输，所以它与3.04倍GPU收益不同，不能只挑最大的数字来宣传。</p>
+<p>最后验收代价。FP16服务相对参考向量的最小余弦为0.99999231，最大范数误差为0.000519，六条教学检索探针仍为6/6。它通过本章门槛，不表示任意真实检索集都无损。若业务要求更严格，应扩大查询集并检查排序；误差超标时再定位敏感层，不能先把所有阈值放宽。</p>
+<p>本步骤的结论是：本机FP16在既定精度门槛下具有实际收益。没有测过的INT8校准、量化质量和插件优化不记为已完成。</p>
+<h2 id="优化二短文本不要一律补到512">优化二：短文本不要一律补到512</h2>
+<p>第一版文本网关为了简化形状管理，每条请求都补到512。<code>attention_mask=0</code>能阻止补齐位置作为有效内容参与注意力，却不意味着普通稠密BERT实现会跳过这些位置对应的全部矩阵计算。只把mask填对，还没有消除padding的算力成本。</p>
+<p>例如12条文本若统一补到512，输入包含6144个token位置；如果这12条都不超过32，只补到32则为384个位置。位置数减少16倍，不代表延迟就减少16倍：编码器中既有随S近似线性变化的投影与前馈网络，也有随S平方增长的注意力项，还有服务的固定成本。</p>
+<p>这里使用32、128、512三个桶。先按原规则完成一次分词和最多512 token的截断，再数每行mask中的有效token数；选择能容纳该长度的最小桶。改变的是右侧补齐，不删除有效token，也不改变查询前缀。</p>
+<pre><code class="language-python">lengths = feed[<span class="hljs-string">&#x27;attention_mask&#x27;</span>].<span class="hljs-built_in">sum</span>(axis=<span class="hljs-number">1</span>)
+groups = {<span class="hljs-number">32</span>: [], <span class="hljs-number">128</span>: [], <span class="hljs-number">512</span>: []}
+<span class="hljs-keyword">for</span> row, length <span class="hljs-keyword">in</span> <span class="hljs-built_in">enumerate</span>(lengths):
+    bucket = <span class="hljs-built_in">next</span>(size <span class="hljs-keyword">for</span> size <span class="hljs-keyword">in</span> groups <span class="hljs-keyword">if</span> length &lt;= size)
+    groups[bucket].append(row)
+</code></pre>
+<p>每组保留原始行号，只把三组输入同时切到该桶长。向量返回后按行号放回原数组。这个恢复步骤不能省：排序改变可能使第一个问题收到另一个问题的向量，单看维度和NaN检查发现不了。</p>
+<p>最小桶32也落在engine的最小长度8之上；不能直接用一字输入的真实长度去调用不支持该形状的engine。当前最大batch32与三个桶均处于既有profile支持范围内，不必为了这个应用侧优化重建engine。</p>
+<p>实现位于<a href="/file/814ea14b2803/">padding.py</a>。文本网关默认启用分桶，也保留原策略作为可运行对照：</p>
+<pre><code class="language-bash"><span class="hljs-comment"># 原版：每批统一补齐到512</span>
+docker <span class="hljs-built_in">exec</span> ch36-dev python3 script/part07/gateway.py --padding-policy fixed512
+<span class="hljs-comment"># 停止上一个网关后，运行分桶版本</span>
+docker <span class="hljs-built_in">exec</span> ch36-dev python3 script/part07/gateway.py --padding-policy buckets
+</code></pre>
+<p>用<a href="/file/d03c243a957a/">分桶对照脚本</a>复现实验：</p>
+<pre><code class="language-bash">docker <span class="hljs-built_in">exec</span> ch36-dev python3 script/part07/optimize_padding.py
+</code></pre>
+<p>脚本分别测短文本和长短混合文本。每组都使用相同token张量、同一FP16 engine，对照策略各预热5次，再交替先后顺序测30轮。计时包含整批HTTP调用、分桶造成的多次请求以及向量顺序恢复，不包含分词与预先生成分桶计划；因此它是“已分词输入的策略对照”，不是完整网关压测。逐轮原始耗时、各桶行号和形状都进入报告。</p>
+<p>除了比较两种FP16策略，还让两者分别与同批固定512输入的FP32输出核验。短文本集合沿用六条资料和六条查询，额外检查检索Top-1；混合集合含不同长度的12条文本，检查恢复行序后的逐行向量误差。测试覆盖32/33、128/129、512等桶边界以及最短输入。</p>
+<h3 id="分桶优化的实测对照">分桶优化的实测对照</h3>
+<p>以下数据来自同一次补充实验；两组策略各预热5次，交替顺序测30轮。每行时间是完成整个12条文本集合的耗时，不是单条延迟。短文本与混合集合分别比较，不与前一次服务实验跨运行相除。</p>
+<table>
+<thead>
+<tr>
+<th>负载</th>
+<th>策略</th>
+<th>各请求B×S</th>
+<th style="text-align:right">补齐后token位置数</th>
+<th style="text-align:right">整批P50/ms</th>
+<th style="text-align:right">整批P95/ms</th>
+<th style="text-align:right">文本/秒</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>短文本</td>
+<td>fixed512</td>
+<td>12×512</td>
+<td style="text-align:right">6144</td>
+<td style="text-align:right">30.94</td>
+<td style="text-align:right">31.78</td>
+<td style="text-align:right">387.3</td>
+</tr>
+<tr>
+<td>短文本</td>
+<td>buckets</td>
+<td>7×32、5×128</td>
+<td style="text-align:right">864</td>
+<td style="text-align:right">17.83</td>
+<td style="text-align:right">19.93</td>
+<td style="text-align:right">659.4</td>
+</tr>
+<tr>
+<td>长短混合</td>
+<td>fixed512</td>
+<td>12×512</td>
+<td style="text-align:right">6144</td>
+<td style="text-align:right">30.92</td>
+<td style="text-align:right">31.61</td>
+<td style="text-align:right">388.3</td>
+</tr>
+<tr>
+<td>长短混合</td>
+<td>buckets</td>
+<td>4×32、4×128、4×512</td>
+<td style="text-align:right">2688</td>
+<td style="text-align:right">25.86</td>
+<td style="text-align:right">29.26</td>
+<td style="text-align:right">456.5</td>
+</tr>
+</tbody>
+</table>
+<p>短文本有效token长度为<code>[31, 35, 33, 30, 25, 30, 28, 29, 36, 31, 34, 36]</code>，有效token总数378。分桶后补齐位置减少85.9%，本次整批P50比值为1.73倍（fixed512/buckets）。两策略输出最小余弦为0.99998629，最大绝对差为0.000977。</p>
+<p>短文本两种策略均保留六问Top-1的6/6结果。</p>
+<p>长短混合有效token长度为<code>[11, 9, 9, 12, 68, 90, 112, 112, 212, 242, 272, 302]</code>，有效token总数1451。分桶后补齐位置减少56.2%，本次整批P50比值为1.20倍（fixed512/buckets）。两策略输出最小余弦为0.99998158，最大绝对差为0.001221。</p>
+<p>所有策略还分别通过同批FP32参考的方向、绝对误差与范数门槛。这只是共享GPU上的两种固定教学负载，不是生产流量分布；没有测到的参数范围、分桶边界搜索和多实例收益不作外推。原始样本、有效长度与每个桶的原始行号见<a href="/file/6794a2493e77/">分桶优化报告</a>。</p>
+<p>分桶也有代价：同一批长短混合文本可能拆成三个串行HTTP请求，降低padding却增加请求次数。短文本能受益不代表混合批次必定更快；必须查看完整一批的完成时间。该实现也没有跨用户请求等待或自动合并，不把应用分桶和Triton动态批处理混为一谈。</p>
+<h2 id="优化三用动态批处理提高并发下的gpu利用率">优化三：用动态批处理提高并发下的GPU利用率</h2>
+<p>长度分桶解决“每次计算多少无效位置”，动态批处理解决“能否把多个兼容小请求一起执行”。它适用于输入相互独立的Embedding推理；本章先固定S=128，以免把长度变化与调度收益混在一起。</p>
+<p>首先建立真正关闭动态合批的基线：模型配置不含<code>dynamic_batching</code>，服务端还要设置<code>--disable-auto-complete-config</code>。然后读取<code>/v2/models/bge_fp16/config</code>核对生效配置。只看磁盘文件不够，本次就发现后端会自动补上动态批处理。</p>
+<p>第二步，在同一份FP16配置中添加：</p>
+<pre><code class="language-text">dynamic_batching {
+  preferred_batch_size: [4, 8]
+  max_queue_delay_microseconds: 1000
+}
+</code></pre>
+<p>重新加载模型或重启本章自己的服务容器，再读取生效配置。等待上限1000微秒只约束调度器为凑batch而等待的这部分时间，不是请求总延迟的上限，也不包含前面排队和实际计算。调度规则见<a href="https://docs.nvidia.com/deeplearning/triton-inference-server/user-guide/docs/user_guide/batcher.html">NVIDIA动态批处理文档</a>。</p>
+<p>第三步，每组发送相同的64次B=1、S=128请求，并发8；分别记录开始和结束的<code>inference_count</code>与<code>execution_count</code>。计算“新增推理样本数÷新增执行次数”，而不是根据每秒请求数猜有没有合批。</p>
+<p>本次真正关闭合批时执行64次，平均batch=1；显式配置后执行26次，平均batch约2.46。吞吐从256.7提高到536.9文本/秒，约2.09倍；P95从33.88ms降至20.08ms。首选batch为4/8不表示实际平均batch就是4或8，流量到达与超时都会影响最终组合。</p>
+<p>但测试还保留了默认自动合批：604.9文本/秒、P95为16.23ms。这组优于本次手动4/8、1000微秒配置。因此本次能够证明“合批比关闭合批好”，不能证明“手调参数比默认好”。按这三组样本选择时，应保留自动配置作为候选，而不是因为它没有手写参数就排除它。</p>
+<p>继续调优时，先固定真实业务的长度分布与并发，再每次只改等待窗口或首选batch中的一个，记录P95约束下吞吐。多实例、CUDA Graph、INT8等均需独立对照，不把配置建议写成实测结论。本章当前没有完成这些项目的参数搜索。</p>
+<h2 id="这三步优化最后交付什么">这三步优化最后交付什么</h2>
+<p>优化产物应包括可回退的策略、相同输入的正确性验证和原始测量记录。本章保留FP32/FP16两份engine构建脚本、<code>fixed512</code>/<code>buckets</code>两种网关策略，以及关闭/自动/显式合批三份生效配置。</p>
+<p>对当前案例，FP16减少计算和engine大小，分桶减少masked padding，动态合批改变并发调度。每步都可能改变精度、单次延迟或吞吐，不能只写“开启优化”。下面的实测记录给出完整输入形状、误差与耗时，读者可以逐项核对。</p>
 <h2 id="正确性性能与应用效果分别验收">正确性、性能与应用效果分别验收</h2>
 <p>数值一致性使用同一份token数组，对照PyTorch参考。向量余弦相似度衡量方向接近程度，最大绝对误差定位单元素偏差，范数误差确认归一化未丢失。不同指标互相补充，任何一个都不能单独证明检索质量完全保持。服务回归默认同时要求最小余弦不低于0.999、最大绝对误差不超过0.01、最大范数误差不超过0.001；ONNX与TensorFlow转换使用更严格的门槛。</p>
 <p>检索探针包含六条手写资料与对应问题，检查Top-1是否符合预期。这是教学回归用例，不是公开检索基准，也不能据此宣布模型在中文检索任务上达到某个准确率。更正式的评价需要独立语料、标注相关性和足够多的查询。</p>
@@ -360,4 +505,4 @@ All the weights of TFBertModel were initialized from the PyTorch model.
 <h2 id="自己完成一次验收">自己完成一次验收</h2>
 <p>在同一模型与输入约定下，分别调用两套服务；检查输出为<code>[B,768]</code>且无NaN；比较向量误差、padding影响与检索结果。改变batch或文本长度，解释为什么吞吐和单次延迟可能朝不同方向变化。最后说明：换一张GPU时哪些文件可以复制，哪些engine需要重新构建，哪些性能结论必须重新测量。</p>
 <p>参考资料：<a href="https://huggingface.co/BAAI/bge-base-zh-v1.5">BGE官方模型卡</a>、<a href="https://docs.nvidia.com/deeplearning/triton-inference-server/user-guide/docs/backend/README.html">Triton后端机制</a>、<a href="https://www.tensorflow.org/guide/saved_model/">TensorFlow SavedModel</a>。具体环境版本以本章实际报告为准。</p>
- </article> <nav class="chapter-pagination" aria-label="连续阅读" data-pagefind-ignore><a href="/chapter/35/"><small>← 上一章</small>35 算子部署、评价与交付</a><a href="/"><small>阅读完成</small>回到课程目录 →</a></nav> <footer class="page-footer" data-pagefind-ignore>从 Python 基础到大模型应用与算子开发 <a href="https://github.com/cbt12123/handmade-llm/tree/main" target="_blank" rel="noopener noreferrer">GitHub ↗</a></footer> </main> <aside class="page-toc" aria-label="本页目录" data-pagefind-ignore> <div class="toc-title">本页内容</div><a href="#从一句问题到一组向量">从一句问题到一组向量</a><a href="#先固定正确的输入输出约定">先固定正确的输入输出约定</a><a href="#环境与可复现产物">环境与可复现产物</a><a href="#建立pytorch基线再导出onnx">建立PyTorch基线，再导出ONNX</a><a href="#路线一构建tensorrt-engine">路线一：构建TensorRT engine</a><a href="#用triton-inference-server提供服务">用Triton Inference Server提供服务</a><a href="#路线二把同源权重转成tensorflow">路线二：把同源权重转成TensorFlow</a><a href="#用tensorflow-serving加载与调用">用TensorFlow Serving加载与调用</a><a href="#正确性性能与应用效果分别验收">正确性、性能与应用效果分别验收</a><a href="#接入课程检索与交付">接入课程检索与交付</a><a href="#实测记录与阅读入口">实测记录与阅读入口</a><a class="toc-sub" href="#实际服务精度与性能">实际服务、精度与性能</a><a class="toc-sub" href="#动态批处理的实际执行计数">动态批处理的实际执行计数</a><a class="toc-sub" href="#原生执行日志与检索输出">原生执行日志与检索输出</a><a href="#自己完成一次验收">自己完成一次验收</a> <a class="back-top" href="#main">回到顶部 ↑</a> </aside> </div> <dialog id="search-dialog" aria-label="搜索完整教程"> <div class="dialog-head"><strong>搜索教程</strong><button id="search-close" aria-label="关闭搜索">✕</button></div> <div id="search"></div><p class="search-hint">输入关键词，查找正文、公式说明、练习和附件。</p> </dialog> <dialog id="image-dialog" aria-label="查看大图"><button id="image-close" aria-label="关闭图片">✕</button><img alt=""><p></p></dialog> <script type="module" src="/_astro/Book.astro_astro_type_script_index_0_lang.SvhK8ezw.js"></script> </body> </html>
+ </article> <nav class="chapter-pagination" aria-label="连续阅读" data-pagefind-ignore><a href="/chapter/35/"><small>← 上一章</small>35 算子部署、评价与交付</a><a href="/"><small>阅读完成</small>回到课程目录 →</a></nav> <footer class="page-footer" data-pagefind-ignore>从 Python 基础到大模型应用与算子开发 <a href="https://github.com/cbt12123/handmade-llm/tree/main" target="_blank" rel="noopener noreferrer">GitHub ↗</a></footer> </main> <aside class="page-toc" aria-label="本页目录" data-pagefind-ignore> <div class="toc-title">本页内容</div><a href="#从一句问题到一组向量">从一句问题到一组向量</a><a href="#先固定正确的输入输出约定">先固定正确的输入输出约定</a><a href="#环境与可复现产物">环境与可复现产物</a><a href="#建立pytorch基线再导出onnx">建立PyTorch基线，再导出ONNX</a><a href="#路线一构建tensorrt-engine">路线一：构建TensorRT engine</a><a href="#用triton-inference-server提供服务">用Triton Inference Server提供服务</a><a href="#路线二把同源权重转成tensorflow">路线二：把同源权重转成TensorFlow</a><a href="#用tensorflow-serving加载与调用">用TensorFlow Serving加载与调用</a><a href="#优化先从哪里下手拆开一次请求的成本">优化先从哪里下手：拆开一次请求的成本</a><a href="#优化一用fp16减少计算与权重存储成本">优化一：用FP16减少计算与权重存储成本</a><a href="#优化二短文本不要一律补到512">优化二：短文本不要一律补到512</a><a class="toc-sub" href="#分桶优化的实测对照">分桶优化的实测对照</a><a href="#优化三用动态批处理提高并发下的gpu利用率">优化三：用动态批处理提高并发下的GPU利用率</a><a href="#这三步优化最后交付什么">这三步优化最后交付什么</a><a href="#正确性性能与应用效果分别验收">正确性、性能与应用效果分别验收</a><a href="#接入课程检索与交付">接入课程检索与交付</a><a href="#实测记录与阅读入口">实测记录与阅读入口</a><a class="toc-sub" href="#实际服务精度与性能">实际服务、精度与性能</a><a class="toc-sub" href="#动态批处理的实际执行计数">动态批处理的实际执行计数</a><a class="toc-sub" href="#原生执行日志与检索输出">原生执行日志与检索输出</a><a href="#自己完成一次验收">自己完成一次验收</a> <a class="back-top" href="#main">回到顶部 ↑</a> </aside> </div> <dialog id="search-dialog" aria-label="搜索完整教程"> <div class="dialog-head"><strong>搜索教程</strong><button id="search-close" aria-label="关闭搜索">✕</button></div> <div id="search"></div><p class="search-hint">输入关键词，查找正文、公式说明、练习和附件。</p> </dialog> <dialog id="image-dialog" aria-label="查看大图"><button id="image-close" aria-label="关闭图片">✕</button><img alt=""><p></p></dialog> <script type="module" src="/_astro/Book.astro_astro_type_script_index_0_lang.SvhK8ezw.js"></script> </body> </html>

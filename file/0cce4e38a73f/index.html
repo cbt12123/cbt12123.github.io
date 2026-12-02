@@ -3,10 +3,12 @@
 <span class="hljs-keyword">from</span> http.server <span class="hljs-keyword">import</span> BaseHTTPRequestHandler,ThreadingHTTPServer
 <span class="hljs-keyword">from</span> common <span class="hljs-keyword">import</span> INSTRUCTION,encode_inputs
 <span class="hljs-keyword">from</span> check_services <span class="hljs-keyword">import</span> infer
+<span class="hljs-keyword">from</span> padding <span class="hljs-keyword">import</span> plan_batches, restore_vectors
 
 <span class="hljs-keyword">def</span> <span class="hljs-title function_">main</span>():
     p=argparse.ArgumentParser();p.add_argument(<span class="hljs-string">&#x27;--route&#x27;</span>,choices=[<span class="hljs-string">&#x27;tf&#x27;</span>,<span class="hljs-string">&#x27;bge_fp32&#x27;</span>,<span class="hljs-string">&#x27;bge_fp16&#x27;</span>],default=<span class="hljs-string">&#x27;bge_fp16&#x27;</span>)
-    p.add_argument(<span class="hljs-string">&#x27;--port&#x27;</span>,<span class="hljs-built_in">type</span>=<span class="hljs-built_in">int</span>,default=<span class="hljs-number">18503</span>);args=p.parse_args()
+    p.add_argument(<span class="hljs-string">&#x27;--port&#x27;</span>,<span class="hljs-built_in">type</span>=<span class="hljs-built_in">int</span>,default=<span class="hljs-number">18503</span>)
+    p.add_argument(<span class="hljs-string">&#x27;--padding-policy&#x27;</span>,choices=[<span class="hljs-string">&#x27;fixed512&#x27;</span>,<span class="hljs-string">&#x27;buckets&#x27;</span>],default=<span class="hljs-string">&#x27;buckets&#x27;</span>);args=p.parse_args()
     <span class="hljs-keyword">class</span> <span class="hljs-title class_">Handler</span>(<span class="hljs-title class_ inherited__">BaseHTTPRequestHandler</span>):
         <span class="hljs-keyword">def</span> <span class="hljs-title function_">reply</span>(<span class="hljs-params">self,status,data</span>):
             body=json.dumps(data,ensure_ascii=<span class="hljs-literal">False</span>).encode()
@@ -25,12 +27,13 @@
                 <span class="hljs-keyword">if</span> kind <span class="hljs-keyword">not</span> <span class="hljs-keyword">in</span> [<span class="hljs-string">&#x27;query&#x27;</span>,<span class="hljs-string">&#x27;passage&#x27;</span>]:<span class="hljs-keyword">raise</span> ValueError(<span class="hljs-string">&#x27;kind must be query or passage&#x27;</span>)
                 <span class="hljs-keyword">if</span> kind==<span class="hljs-string">&#x27;query&#x27;</span>:texts=[INSTRUCTION+t <span class="hljs-keyword">for</span> t <span class="hljs-keyword">in</span> texts]
                 start=time.perf_counter()
-                <span class="hljs-comment"># Fixed bucket keeps even a one-character input inside the engine profile.</span>
+                <span class="hljs-comment"># Canonical truncation happens once; bucketing only removes masked padding.</span>
                 feed=encode_inputs(texts,<span class="hljs-number">512</span>)
-                vectors=infer(args.route,feed)
+                jobs=plan_batches(feed,args.padding_policy)
+                vectors=restore_vectors([(ids,infer(args.route,x)) <span class="hljs-keyword">for</span> ids,x <span class="hljs-keyword">in</span> jobs],<span class="hljs-built_in">len</span>(texts))
                 <span class="hljs-variable language_">self</span>.reply(<span class="hljs-number">200</span>,{<span class="hljs-string">&#x27;model&#x27;</span>:<span class="hljs-string">&#x27;BAAI/bge-base-zh-v1.5&#x27;</span>,<span class="hljs-string">&#x27;route&#x27;</span>:args.route,
                                 <span class="hljs-string">&#x27;embeddings&#x27;</span>:vectors.tolist(),<span class="hljs-string">&#x27;elapsed_ms&#x27;</span>:(time.perf_counter()-start)*<span class="hljs-number">1000</span>,
-                                <span class="hljs-string">&#x27;max_tokens&#x27;</span>:<span class="hljs-number">512</span>,<span class="hljs-string">&#x27;truncation&#x27;</span>:<span class="hljs-literal">True</span>})
+                                <span class="hljs-string">&#x27;max_tokens&#x27;</span>:<span class="hljs-number">512</span>,<span class="hljs-string">&#x27;truncation&#x27;</span>:<span class="hljs-literal">True</span>,<span class="hljs-string">&#x27;padding_policy&#x27;</span>:args.padding_policy})
             <span class="hljs-keyword">except</span> (ValueError,TypeError,json.JSONDecodeError) <span class="hljs-keyword">as</span> e:<span class="hljs-variable language_">self</span>.reply(<span class="hljs-number">400</span>,{<span class="hljs-string">&#x27;error&#x27;</span>:<span class="hljs-built_in">str</span>(e)})
             <span class="hljs-keyword">except</span> Exception:<span class="hljs-variable language_">self</span>.reply(<span class="hljs-number">502</span>,{<span class="hljs-string">&#x27;error&#x27;</span>:<span class="hljs-string">&#x27;embedding backend failed&#x27;</span>})
     <span class="hljs-built_in">print</span>(<span class="hljs-string">f&#x27;Local text gateway http://127.0.0.1:<span class="hljs-subst">{args.port}</span>/embed route=<span class="hljs-subst">{args.route}</span>&#x27;</span>,flush=<span class="hljs-literal">True</span>)

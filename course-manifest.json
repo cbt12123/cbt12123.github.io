@@ -662,6 +662,14 @@
       "url": "/file/0cce4e38a73f/"
     },
     {
+      "source": "script/part07/optimize_padding.py",
+      "url": "/file/d03c243a957a/"
+    },
+    {
+      "source": "script/part07/padding.py",
+      "url": "/file/814ea14b2803/"
+    },
+    {
       "source": "script/part07/retrieve_course.py",
       "url": "/file/f712ef0230ab/"
     },
@@ -672,6 +680,10 @@
     {
       "source": "script/part07/test_contract.py",
       "url": "/file/4cd7439d4f41/"
+    },
+    {
+      "source": "script/part07/test_padding.py",
+      "url": "/file/b9dd865cc993/"
     },
     {
       "source": "script/part07/verify_gateway.py",
@@ -1086,6 +1098,10 @@
       "url": "/file/2296ca700c12/"
     },
     {
+      "source": "outputs/part07/padding-optimization.json",
+      "url": "/file/6794a2493e77/"
+    },
+    {
       "source": "outputs/part07/pdf-validation.json",
       "url": "/file/4daff743c57f/"
     },
@@ -1311,9 +1327,12 @@
     "script/part07/export_onnx.py",
     "script/part07/export_tensorflow.py",
     "script/part07/gateway.py",
+    "script/part07/optimize_padding.py",
+    "script/part07/padding.py",
     "script/part07/retrieve_course.py",
     "script/part07/run_triton.sh",
     "script/part07/test_contract.py",
+    "script/part07/test_padding.py",
     "script/part07/verify_gateway.py",
     "assets/appendix/cli_demo.py",
     "assets/part05/knowledge/questions.json",
@@ -1447,6 +1466,7 @@
     "outputs/part07/grpc-validation.json",
     "outputs/part07/model-manifest.json",
     "outputs/part07/onnx-validation.json",
+    "outputs/part07/padding-optimization.json",
     "outputs/part07/pdf-validation.json",
     "outputs/part07/service-evidence.txt",
     "outputs/part07/service-validation.json",
